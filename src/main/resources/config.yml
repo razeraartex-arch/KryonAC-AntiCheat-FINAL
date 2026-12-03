@@ -1,0 +1,379 @@
+# config.yml - KryonAC Configuration
+prefix: "&#00D6FF&lK&#55E4FF&lr&#AAF1FF&ly&#FFFFFF&lo&#D7FCFF&ln&#AFF8FF&lA&#87F5FF&lC §8» "
+language: "en"
+setup-complete: false
+# LANGUAGE LIST:
+# Arab = ar
+# German = de
+# English = en
+# Spanish = es
+# Estonian = et
+# French = fr
+# Hindi = in
+# Italian = it
+# Japanese = ja
+# Portuguese = pt
+# Russian = ru
+# Chinese = zh
+
+detection:
+  # PacketEvents is the primary detection layer; Bukkit events are fallback only.
+  packet-primary: true
+  # Core checks (priority order in registration)
+  weirdpackets: true
+  timer: true
+  phase: true
+  pingspoof: true
+  packetguard: true
+  fly: true
+  speed: true
+  jump: true
+  nofall: true
+  noslowdown: true
+  jesus: true
+  spider: true
+  longjump: true
+  scaffold: true
+  fastbreak: true
+  nuker: true
+  autotool: true
+  autoclicker: true
+  reach: true
+  killaura: true
+  bait: true               # a fake player only the suspect can see; hitting it is a KillAura alert (see bait: below)
+  killauraaim: false
+  killauramultitarget: false
+  criticals: true
+  velocity: true
+  aimassist: true
+  fastuse: true
+  autoarmor: true
+  autosoup: true
+  blatant: true
+  # Experimental checks (low priority, test before enabling)
+  prediction: true
+  groundspoof: false
+  fastladder: false
+  fastbow: false
+  invalidsprint: false
+  antifire: false
+  headrotation: false
+  airjump: false
+  lagsimulation: false
+  tpclick: false
+  botacting: false
+  hitbox: true
+  step: true
+  blink: true
+
+# ── Bedrock/Geyser Bypass ──
+# Bedrock players have different client behavior than Java players.
+# This section controls which checks are bypassed or have adjusted thresholds
+# for Bedrock players to prevent false positives.
+bedrock:
+  # Global enable/disable for Bedrock bypass system
+  enabled: true
+  # Log bypasses to console for debugging
+  verbose-logging: false
+  # Per-check bypass (true = skip check for Bedrock players)
+  bypass:
+    # Movement
+    speed: true
+    fly: true
+    jump: true
+    airjump: true
+    nofall: true
+    jesus: true
+    spider: true
+    longjump: true
+    noslowdown: true
+    fastladder: true
+    # Combat
+    reach: true
+    killaura: true
+    killauraaim: true
+    killauramultitarget: true
+    autoclicker: true
+    aimassist: true
+    criticals: true
+    fastuse: true
+    fastbow: true
+    hitbox: true
+    velocity: true
+    # Packet
+    weirdpackets: true
+    timer: true
+    phase: true
+    pingspoof: true
+    packetguard: true
+    lagsimulation: true
+    # World
+    scaffold: true
+    fastbreak: true
+    nuker: true
+    autotool: true
+    # Misc
+    blatant: false
+    groundspoof: true
+    invalidsprint: true
+    antifire: true
+    headrotation: true
+    prediction: true
+    tpclick: true
+    botacting: true
+    autoarmor: true
+    autosoup: true
+  # Threshold multipliers for Bedrock players (higher = more lenient)
+  multipliers:
+    speed: 1.15      # Bedrock sprint ~15% faster than Java
+    jump: 1.05       # Bedrock jump height slightly different
+    friction: 0.95   # Bedrock ground friction slightly lower
+    timer: 1.25      # Bedrock packets at different rates
+    reach: 1.30      # Bedrock combat has different reach
+    velocity: 1.20   # Bedrock knockback differs
+    autoclicker: 1.30 # Bedrock touch controls differ
+
+alert-delay: false
+cooldown: 1000
+max-pps: 500
+
+# ── AntiBotShield: mass join (bot wave) protection ──
+# If more than `wave-threshold` join attempts happen within
+# `wave-window-seconds`, KryonAC activates the Glacier Queue: every incoming
+# connection waits a random cooldown (cooldown-min-seconds .. cooldown-max-seconds)
+# so bot waves are de-synchronized and every player joins "in line".
+# Legit players are never banned: they simply wait their turn.
+# The wave lasts a fixed `wave-duration-seconds` and then ends by itself.
+# `ip-threshold` queues a single IP that joins too fast (bots share IPs).
+antibot:
+  wave-threshold: 8
+  wave-window-seconds: 10
+  wave-duration-seconds: 60
+  ip-threshold: 5
+  cooldown-min-seconds: 10
+  cooldown-max-seconds: 120
+
+proxy:
+  enabled: false
+  channel: "kryonac:alert"
+  server-name: ""
+  forward-types:
+    - "A"
+    - "B"
+
+debug-level: 1
+
+# Debug only: writes every movement packet (position, look, inputs, clicks) to the local database.
+movement-trace:
+  enabled: false
+  # How many blocks down to look for the block under the player's feet (the hitbox column only).
+  ground-scan-depth: 64
+
+staff-notifications: true
+staff-permission: "kryonac.staff"
+
+# ── Alerts (Grim-style pipeline) ──
+# Per-tier cooldown between normal alerts (ms). Tier A = critical, B = moderate,
+# C = minor. Each check can override its own cooldown in detections.yml via
+# "<check>.alerts.interval-ms". Alert cooldowns can be configured here or via
+# the /alertsdelay command. Staff can adjust delays in real-time without restart.
+alerts:
+  delay:
+    a: 250
+    b: 1000
+    c: 3000
+  verbose-console: false
+
+# ── Check Intervals (ms) ──
+# Override the default check interval per group (0 = use default)
+check-intervals:
+  MOVEMENT: 0
+  COMBAT: 0
+  WORLD: 0
+  PACKETS: 0
+
+anti-vpn:
+  enabled: false    # Change value to "true" if you wish to enable the anti-vpn
+  if-detected: "none"   # "none" = no punishment/alert, "alert" = sends alert to every staffer about the player joining with a VPN, "kick" = kicks the player
+  api-url: "https://proxycheck.io/v2/{ip}?vpn=1"    # DO NOT CHANGE
+  alert-msg: "&b&lKryonAC &8» &f{player} &7joined using a VPN! &7Possible VPN: &f{vpn}&7, IP: &f{ip}"   # This is the alert message that staffers will receive from a player joining with a VPN
+  kick-msg: "&b&lKryonAC &8»\n&cIt's not allowed to join the server using a VPN.\n&7If you think this is a mistake, contact our staff via Discord or Teamspeak."    # This is the kick message that the player will receive joining with a vpn
+
+troubleshoot:
+  backup:
+    keep-last: 5
+    notify-staff-on-complete: true
+  snapshots:
+    keep-per-player: 10
+  killcb:
+    notify-all-staff: true
+
+# ── AI Review (Multi-Provider) ──
+# KryonAC can send flagged data to an AI for a second judgment.
+# The AI analyzes accumulated flags and returns a conclusion (CHEAT / LEGIT / FALSE_ALERT)
+# with reasoning. This is entirely optional and runs async — it never blocks the server.
+#
+# Supported providers:
+#   "gemini"   — Google Gemini (free tier available, no credit card needed)
+#   "openai"   — OpenAI / DeepSeek / OpenRouter / Groq / Together AI / Mistral / any OpenAI-compatible API
+#   "anthropic" — Anthropic Claude
+#
+# HOW TO GET A FREE GEMINI KEY:
+#   1. Go to https://aistudio.google.com/apikey
+#   2. Click "Get API Key" → "Create API key"
+#   3. Select "Free tier" (60 req/min, 1500 req/day)
+#   4. Copy the key and paste it below
+#   5. Set enabled: true and restart or /kryonac reload
+#
+# OPENAI-COMPATIBLE EXAMPLES (set provider: "openai"):
+#   OpenAI:       base-url: "https://api.openai.com/v1"          model: "gpt-4o-mini"
+#   DeepSeek:     base-url: "https://api.deepseek.com"           model: "deepseek-chat"
+#   OpenRouter:   base-url: "https://openrouter.ai/api/v1"       model: "google/gemini-2.0-flash-lite"
+#   Groq:         base-url: "https://api.groq.com/openai/v1"     model: "llama-3.3-70b-versatile"
+#   Together AI:  base-url: "https://api.together.xyz/v1"        model: "mistralai/Mixtral-8x22B-Instruct-v0.1"
+#   Mistral:      base-url: "https://api.mistral.ai/v1"          model: "mistral-small-latest"
+ai-review:
+  enabled: false
+  provider: "gemini"              # "gemini", "openai", or "anthropic"
+  api-key: ""                     # Your API key for the selected provider
+  model: "gemini-2.0-flash-lite"  # Model name used by Gemini provider
+  thinking-level: "medium"        # "low", "medium", or "high"
+  debounce-seconds: 10
+  discord: false
+
+  # OpenAI-compatible provider settings (used when provider = "openai")
+  openai:
+    base-url: "https://api.openai.com/v1"
+    model: "gpt-4o-mini"
+
+  # Anthropic Claude provider settings (used when provider = "anthropic")
+  anthropic:
+    model: "claude-sonnet-4-20250514"
+    api-version: "2023-06-01"
+
+screenshare:
+  # Visual effects around frozen player (particles, sounds, action-bar timer)
+  effects: true
+  positions: {}
+
+# ── FullPlay 3D Replay System ──
+# Records all nearby player states + chunk data into a rolling buffer.
+# Staff can generate a link to a browser-based 3D replay viewer.
+fullplay:
+  enabled: false
+  port: 8765                    # Port for the web viewer server
+  external-url: ""              # Public URL (e.g. "https://myserver.com:8765"). If empty, uses localhost
+  buffer-seconds: 60            # How many seconds of history to keep per player
+  chunk-radius: 4               # How many chunks in each direction to capture
+  firebase-url: "https://kryonac-fullplay-default-rtdb.europe-west1.firebasedatabase.app"
+  viewer-url: "https://razeraartex-arch.github.io/kryonac-fullplay/"
+
+# ── AntiXray ──
+# Replaces ores with random stone/cobblestone/tuff on chunk load
+# to prevent X-ray texture pack abuse. Ores are restored on break.
+anti-xray:
+  enabled: false
+  max-scan-y: 320
+  replacement-blocks:
+    - STONE
+    - COBBLESTONE
+    - TUFF
+
+# ── Xray Behavior Detection ──
+# Behavioral detection for X-ray users. Tracks mining patterns,
+# look-ahead hits, and ore ratios to flag suspicious players.
+xray-behavior:
+  enabled: true
+  suspect-threshold: 3
+  alert-interval-ms: 8000
+  new-player-window-ms: 600000
+  look-ahead: 10
+  recent-blocks: 15
+
+# ── Packet Guard ──
+# Detects oversized/invalid/suspicious packets and kicks on repeated violations.
+packet-guard:
+  enabled: true
+  max-payload-size: 32767
+  kick-threshold: 3
+  kick-on-violation: true
+
+# ── Auto-Punishment ──
+# Rate-based detection: if VL rises too fast in a short window, it's a cheater.
+# If VL rises slowly (lag/ping spikes), no auto-ban.
+auto-punish:
+  enabled: true
+  vl-rate-threshold: 25        # VL gained within the window to trigger ban
+  vl-rate-window-ms: 3000      # Time window in ms (3 seconds)
+  blatant-duration: "30d"
+  blatant-message: "&c&lKryonAC &8» &f{player} &7has been banned for &fcheating (blatant)."
+
+# ── Bait (killaura honeypot) ──
+# During a fight a fake player is shown to the suspect ONLY (nobody else sees it), invisible, a couple of blocks
+# away on the side he is not looking at. A person cannot hit what he cannot see; killaura can.
+# Hitting it alerts at once with "bot-was-hit"; the ban-after-hits-th hit is an automatic blatant ban
+# (auto-punish.blatant-duration, only when auto-punish.enabled is true).
+bait:
+  enabled: true
+  invisible: true
+  distance: 2.4               # blocks from the player (1.5 - 3.0)
+  lifetime-min-ms: 3000       # how long one bait stays
+  lifetime-max-ms: 5000
+  interval-min-ms: 15000      # pause between two baits for the same player
+  interval-max-ms: 35000
+  ban-after-hits: 3
+
+# ── Position Rewind (anti-cheat enforcement) ──
+# When a player's VL exceeds the threshold, they are teleported back to their
+# last safe position. This doesn't ban — it just undoes the cheat, like GrimAC.
+# Still alerts normally to staff.
+rewind:
+  enabled: true
+  vl-threshold: 10          # Minimum VL before rewind activates (fallback)
+  buffer-ticks: 40          # How many ticks of position history to keep (2 seconds)
+  rollback-ticks: 10        # How far back to rewind (0.5 seconds)
+  safe-interval: 5          # Minimum ticks between rewinds per player
+  burst-flags: 3            # Rewind instantly when this many A-tier flags fire within the window
+  burst-window-ms: 1500     # Burst window in ms
+  average-multiplier: 2.5   # Rewind when player VL exceeds server average x this
+  average-min-vl: 6         # ...but never below this VL
+
+
+# ── Disabled Commands ──
+# Commands listed here will be completely disabled (as if they don't exist).
+# 
+# SYNTAX:
+# - For root commands: just the command name
+#   Example: - ping
+# 
+# - For kryonac subcommands: use "kryonac:<subcommand>" format
+#   Example: - kryonac:login
+#
+# When a disabled command is used, player sees "no permission" message and logs entry is created.
+#
+# FULL LIST OF AVAILABLE COMMANDS:
+
+disabled-commands:
+  # Root commands (uncomment to disable):
+  # - ping
+  # - report
+  # - alerts
+  # - alertsdelay
+  # - aclogs
+  # - spectate
+  # - staffmode
+  # - languageset
+  # - applylang
+  # - dupeip
+  # - deviceban
+  
+  # Kryonac subcommands (uncomment to disable):
+  # - kryonac:login
+  # - kryonac:setup
+  # - kryonac:reload
+  # - kryonac:info
+  # - kryonac:uuid
+  # - kryonac:halluc
+  # - kryonac:plugins
+  # - kryonac:troubleshoot
+  # - kryonac:fullplay

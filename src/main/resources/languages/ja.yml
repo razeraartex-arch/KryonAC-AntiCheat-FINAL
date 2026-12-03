@@ -1,0 +1,241 @@
+# KryonAC - 氷河・北極スタイルメッセージ
+no-permission: "§3あなたに吹く風は冷たすぎる。 §8(§c権限不足§8)"
+plugin:
+  enabled: "§bKryonAC §fv{version} §7- §a始動！"
+  disabled: "§cKryonAC 停止。"
+  reloaded: "§bKryonAC §f- リロード完了。"
+  listeners-registering: "KryonAC リスナーを登録中..."
+  listeners-registered: "すべての防護シールドとチェックを登録しました。"
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§cこのコマンドはプレイヤーのみ実行できます。"
+  player-not-found: "§cプレイヤーが見つかりません。"
+  player-never-seen: "§cこのプレイヤーはサーバーに来たことがありません。"
+  error-saving: "§cデータ保存中にエラー！"
+  alerts-on: "§b警告 §aON"
+  alerts-off: "§b警告 §cOFF"
+  verbose-on: "§bVerbose §aON §7(すべてのフラグが表示されます)"
+  verbose-off: "§bVerbose §cOFF"
+  kryonacspl: "§f§bKryon's §fプラグインを表示中..."
+  testkb: "§b凍結衝撃を §f%player%§b に送信、§1手動で確認してください。"
+  reload: "§3雪解けと凍結を §bKryonAC §3繰り返し実行中。"
+  report: "§f雪玉を投げました。 §bありがとうございます、確認します！"
+  report-alert: "§b[KryonAC] §f%reporter% §7が §f%target% §7を §f%reason% §7で通報 (Severity: %severity%)"
+  staffmode: "§b南極大陸に足を踏み入れました。(StaffMode ON)..."
+  staffmode-exit: "§7南極大陸から退出中 (StaffMode OFF)..."
+  info: "§f§bKryonAC's §fコアを表示中:"
+  ping: "§fプレイヤー: §b%player% §7| §fPing: §b%ping%ms §f| 帯域: §3%mbps% Mbps"
+  version: "§3KryonAC's バージョン: §b%version%"
+  lang-changed: "§f言語を設定: §b%lang%"
+  delay-set: "§b警告遅延を §f%delay%ms §bに設定しました。"
+  invalid-number: "§c無効な数値です。有効な数値を入力してください。"
+  acstatus: "§bKryonAC §fは §a稼働中 §f、§b{players} §f人のプレイヤーを §b{worlds} §fのワールドで保護中。 §7Version: {version}"
+  usage-alertsdelay: "§c使用方法: /alertsdelay <ミリ秒>"
+  usage-testkb: "§c使用方法: /testkb <プレイヤー> <weak/medium/strong>"
+  usage-languageset: "§c使用方法: /languageset <言語>"
+  usage-report: "§c使用方法: /report <プレイヤー> <理由>"
+  help-header: "§b§lKryonAC §8» §f利用可能なコマンド"
+  help-reload: "§7/kryonac reload §8- §f氷の核を再起動"
+  help-version: "§7/kryonac version §8- §f氷のバージョンを確認"
+  help-info: "§7/kryonac info §8- §f氷河の統計を表示"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §f凍傷を診断"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lKryonAC トラブルシューティング"
+  alerts-verify: "§7チャットでチェックアラートを受信します。下にテストアラートを送信しました。"
+  alerts-test-info: "テストアラート — アラートチャネルは正常です。"
+  alerts-console-enabled: "§7すべてのアラートはサーバーコンソールにも記録されます。"
+  kryonac-testalert-sent: "§aテストアラートを送信しました！"
+  kryonac-unknown-subcommand: "§c不明なサブコマンドです。"
+  kryonac-testalert-info: "/kryonac testalert からのテストアラート"
+  acstatus-simple: "§bステータス: §aオンライン | バージョン: {version}"
+  aclogs-hover-line: "§bチェック: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§b皆さんありがとう！"
+
+  kryonac:
+    reload-success: "§aKryonAC が完全にリロードされました！ §7(メインコアは維持)"
+    info:
+      header: "§bKryonAC - 高度防護"
+      status: "§7» 状態: §a稼働中 & 保護中"
+      engine: "§7» コアエンジン: §fパケットベース検知"
+      checks: "§7» アクティブチェック: §f移動, 戦闘, ワールド, パケット"
+      ai: "§7» AIエンジン: §bPastPerfection §7(作動中)"
+      devs: "§7» 開発者: §fKryonAC Team"
+    troubleshoot:
+      version: "§7» プラグインバージョン: §b{version}"
+      server: "§7» サーバーソフトウェア: §f{server}"
+      packetevents: "§7» PacketEvents コア: {status}"
+      luckperms: "§7» LuckPerms コア: {status}"
+      alerts: "§7» 警告受信者: §f{count} 人のスタッフ"
+      brands: "§7» 保管済みクライアントブランド: §f{count} 人のプレイヤー"
+      language: "§7» 読み込み言語: §b{language}"
+      status-active: "§aアクティブ"
+      status-error: "§cエラー / なし"
+      status-missing: "§cなし"
+
+  receivepackets:
+    usage: "§c使用方法: /receivepackets <プレイヤー> §7(スニファーの切替)"
+    enabled: "§7パケットトラブルシューティングが §a有効 §7になりました §b{player}§7。チャットを確認！"
+    disabled: "§7パケットトラブルシューティングが §c無効 §7になりました §b{player}"
+    format: "§8[§bスニファー§8] §f{player} §7» §b{action} §8| §7Ping: §e{ping}ms"
+    actions:
+      movement-pos: "Movement (Pos)"
+      movement-pos-rot: "Movement (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Attack"
+      swing: "Swing (Arm)"
+      digging: "Digging"
+      block-place: "Block Place"
+    started: "§bパケット監視が §f%player% §7(%seconds%s) から開始"
+    stopped: "§cパケット監視が終了しました。"
+    packet: "§8[§bパケット§8] §f%packet%"
+
+  dupeip:
+    usage: "§c使用方法: /dupeip <プレイヤー>"
+    empty-database: "§cプレイヤーデータベースは空です。"
+    status-online: "§aオンライン"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7最終ログイン: {lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7対象: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§aオンライン§8] §8[§7オフライン§8] §8[§cBanned§8] §8[§eミュート§8] §8[§4IPBanned§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§c使い方: /achallucination <プレイヤー>"
+    removed: "§a幻覚エンティティを削除しました。"
+    spawned: "§a幻覚エンティティを生成しました。"
+
+  deviceban:
+    usage: "§c使用方法: /deviceban <プレイヤー> [理由|unban] [時間]"
+    unbanned: "§a[KryonAC] デバイスが外部ブラックリストから削除されました。"
+    saved: "§7[§b!§7] §f{player} のデバイスを {duration} 禁止し、データベースに保存"
+    default-reason: "プロトコル違反"
+    default-duration: "永久"
+
+  aclogs:
+    usage: "§c使用方法: /aclogs <プレイヤー>"
+    no-data: "§cこのプレイヤーの記録はありません。"
+    header: "§b§lKryonAC §8» §fログ: §b{player} §7(過去24時間) §8- §7{count} 件の警告"
+    no-alerts: " §7過去24時間に警告はありません。"
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §bチェック: §f{check}
+      §b種類: §f{type}
+      §bVL: §f{vl}
+      §b情報: §f{info}
+      §b時間: §f{time}
+    hover-click: "§eクリックで観戦！"
+
+  debug:
+    header: "§b=== KryonAC デバッグ情報 ==="
+    vl: "§7» あなたのVL: §f{vl}"
+    ping: "§7» Ping: §f{ping}ms"
+    location: "§7» 位置: §f{location}"
+    gamemode: "§7» ゲームモード: §f{gamemode}"
+    brand: "§7» クライアントブランド: §b{brand}"
+    exempt: "§7» 免除: §f{exempt}"
+    tps: "§7» サーバーTPS: §a{tps}"
+
+  allownoalerts:
+    usage: "§c使用方法: /allownoalerts <プレイヤー>"
+    feedback: "§3プレイヤー §b%player% §3はKryonAC警告をトリガーしなくなります。 §7(沈黙の盾)"
+
+  allowalerts:
+    usage: "§c使用方法: /allowalerts <プレイヤー>"
+    feedback: "§bプレイヤー §f%player% §bはKryonAC警告を再びトリガーします。 §7(盾を解除)"
+
+  entity:
+    header: "§bエンティティ解析:"
+    total: "§7» ワールド内エンティティ数: §f{count}"
+    nearby: "§7» 近くのエンティティ (32ブロック): §f{count}"
+    chunks: "§7» ロード済みチャンク: §f{count}"
+
+  maxpps:
+    set: "§a最大パケット毎秒を設定: §f{pps}"
+    view: "§b最大パケット毎秒: §f{pps}"
+
+  spectate:
+    usage: "§c使用方法: /spectate <プレイヤー>"
+    feedback: "§bあなたは凍ったエッセンスとなり、吹雪の中を舞い飛ぶ。"
+
+  pastperfection:
+    status:
+      green: "§a✓ 正当"
+      yellow: "§e⚠ 監視中"
+      orange: "§6⚠⚠ 注視"
+      red: "§c✗ 不審"
+
+report:
+  reason-hint: "<理由>"
+
+chat:
+  anti-swear: "§8» §cあなたのメッセージは凍結され砕け散りました — 禁止用語が含まれていました！"
+  staff-chat-format: "§b[StaffChat] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(沈黙)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "日前"
+    hours: "時間前"
+    minutes: "分前"
+    just-now: "たった今"
+
+  device-unban-msg: "§a[KryonAC] §f§b{target} §fのデバイスBANを解除。"
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7が §f{target} §7をデバイスBAN"
+    reason: "§c§l» §7理由: §f{reason}"
+    duration: "§c§l» §7期間: §f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §dデバイスBAN\n\n§7あなたのデバイスはBANされました。\n§7理由: §f{reason}\n§7期間: §f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §b吹雪シールド\n\n§7異常なパケットスパムを検出 (PPS: {pps})\n§7サーバー負荷回避のため §b氷河キュー §7に配置されました。\n\n§7復帰まで: §e{seconds} 秒 §8(キュー)"
+    prelogin-kick: "§c§lKRYONAC\n\n§7あなたのアカウントは永久凍土に閉じ込められています。\n§7キューの順番をお待ちください。\n\n§7残り時間: §e{seconds}秒"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7サーバーへの大量ログインが検出されました。\n§7サーバーを安定させるため §bGlacier Queue §7に入れました。\n\n§7再ログイン可能まで: §e{seconds}秒 §8(並び)"
+
+  crash:
+    reason-position: "Position exploit (NaN/Infinity)"
+    reason-position-rotation: "Position/Rotation exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §bクラッシュシールド\n\n§7破損パケットを送信したため切断されました。\n§7検出: §e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7デバイスはサーバーから隔離されました。\n§7理由: §f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §bPing: §f{ping}ms
+      §b情報: §f{info}
+      §b検出: §f{check_kind}
+      §bVL: §f{total_vl}
+
+      §eクリックで観戦！
+    first-join:
+      text: "§7[初回参加]"
+      hover: |-
+        §b初回参加: §f{time_ago}
+        §b日時: §f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7が §e{brand} §7で参加 | Version: §e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7は §c{brand} §7を使用中 (既知のチートクライアント) | Version: §e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

@@ -1,0 +1,2 @@
+For Claude and Gemini (CLI, Code, Cowork, API and OG):
+every plugin test will be ran in C:\Users\razer\Downloads\KryonAC AntiCheat & Screenshare\Server Test

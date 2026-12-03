@@ -1,0 +1,241 @@
+# KryonAC - Jäätunud Arktika Sõnumid
+no-permission: "§3Tuul on sinu jaoks liiga külm. §8(§cPuudub õigus§8)"
+plugin:
+  enabled: "§bKryonAC §f{version} §7- §aKäivitatud!"
+  disabled: "§cKryonAC peatatud."
+  reloaded: "§bKryonAC §f- Taaslaadimine lõpetatud."
+  listeners-registering: "KryonAC kuulajate registreerimine..."
+  listeners-registered: "Kõik kaitsemantlid ja kontrollid registreeritud."
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§cAinult mängijad saavad seda käsku kasutada."
+  player-not-found: "§cMängijat ei leitud."
+  player-never-seen: "§cMängijat pole serveris kunagi nähtud."
+  error-saving: "§cViga andmete salvestamisel!"
+  alerts-on: "§bHoiatused §aSEES"
+  alerts-off: "§bHoiatused §cVÄLJAS"
+  verbose-on: "§bVerbose §aSEES §7(näed iga lippu)"
+  verbose-off: "§bVerbose §cVÄLJA"
+  kryonacspl: "§f§bKryoni §fpluginite vaatamine..."
+  testkb: "§bKülmutusimpulss saadetud §f%player%§b, §1Kontrolli mängijat käsitsi."
+  reload: "§3§bKryonAC §3sulatamine ja külmutamine korduvalt."
+  report: "§fSa viskasid just lumepalli. §bAitäh, me kontrollime seda!"
+  report-alert: "§b[KryonAC] §f%reporter% §7teavitas §f%target% §7põhjusel §f%reason% §7(Tõsidus: %severity%)"
+  staffmode: "§bSa oled just Antarktikasse sisenenud. (StaffMode SEES)..."
+  staffmode-exit: "§7Antarktikast väljumine (StaffMode VÄLJAS)..."
+  info: "§f§bKryonACi §ftuuma demonstreerimine:"
+  ping: "§fMängija: §b%player% §7| §fPing: §b%ping%ms §f| Ribalaius: §3%mbps% Mbps"
+  version: "§3KryonACi versioon: §b%version%"
+  lang-changed: "§fKeel määratud: §b%lang%"
+  delay-set: "§bHoiatusviivitus §f%delay%ms §bedukalt määratud."
+  invalid-number: "§cVigane number. Palun kasuta kehtivat numbrilist väärtust."
+  acstatus: "§bKryonAC §f§aonline §fja kaitseb §b{players} §fmängijat §b{worlds} §fmaailmas. §7Versioon: {version}"
+  usage-alertsdelay: "§cKasutus: /alertsdelay <millisekundid>"
+  usage-testkb: "§cKasutus: /testkb <mängija> <nõrk/keskmine/tugev>"
+  usage-languageset: "§cKasutus: /languageset <keel>"
+  usage-report: "§cKasutus: /report <mängija> <põhjus>"
+  help-header: "§b§lKryonAC §8» §fSaadaolevad käsud"
+  help-reload: "§7/kryonac reload §8- §fKülmunud tuuma taaslaadimine"
+  help-version: "§7/kryonac version §8- §fJääversiooni kontrollimine"
+  help-info: "§7/kryonac info §8- §fLiustikustatistika vaatamine"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §fKülmakahjustuse diagnoosimine"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lKryonAC veaotsing"
+  alerts-verify: "§7Saad kontrolli hoiatusi vestluses. Testhoiatus saadeti allpool."
+  alerts-test-info: "Testhoiatus — sinu hoiatuskanal töötab."
+  alerts-console-enabled: "§7Kõik hoiatused logitakse ka serveri konsooli."
+  kryonac-testalert-sent: "§aTesthoiatus saadetud!"
+  kryonac-unknown-subcommand: "§cTundmatu alamkäsk."
+  kryonac-testalert-info: "Testhoiatus /kryonac testalert käsust"
+  acstatus-simple: "§bOlek: §aVÕRKUS | Versioon: {version}"
+  aclogs-hover-line: "§bKontroll: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§bTänan kõiki!"
+
+  kryonac:
+    reload-success: "§aKryonAC on täielikult uuesti laaditud! §7(Põhituum säilitatud)"
+    info:
+      header: "§bKryonAC - Täiustatud Kaitse"
+      status: "§7» Olek: §aOnline ja kaitsev"
+      engine: "§7» Põhimootor: §fPaketipõhine tuvastus"
+      checks: "§7» Aktiivsed kontrollid: §fLiikumine, Võitlus, Maailm, Paketid"
+      ai: "§7» AI mootor: §bPastPerfection §7(Aktiivne)"
+      devs: "§7» Arendajad: §fKryonAC Meeskond"
+    troubleshoot:
+      version: "§7» Pluginiversioon: §b{version}"
+      server: "§7» Serveritarkvara: §f{server}"
+      packetevents: "§7» PacketEvents tuum: {status}"
+      luckperms: "§7» LuckPerms tuum: {status}"
+      alerts: "§7» Aktiivsete hoiatuste vastuvõtt: §f{count} töötajat"
+      brands: "§7» Salvestatud kliendibrändid: §f{count} mängijat"
+      language: "§7» Laaditud keel: §b{language}"
+      status-active: "§aAKTIIVNE"
+      status-error: "§cVIGA / PUUDUB"
+      status-missing: "§cPUUDUB"
+
+  receivepackets:
+    usage: "§cKasutus: /receivepackets <mängija> §7(Nuuskija sisse/välja lülitamiseks)"
+    enabled: "§7Paketi veaotsing §aaktiveeritud §7mängijale §b{player}§7. Vaata vestlust!"
+    disabled: "§7Paketi veaotsing §cdeaktiveeritud §7mängijale §b{player}"
+    format: "§8[§bNuuskija§8] §f{player} §7» §b{action} §8| §7Ping: §e{ping}ms"
+    actions:
+      movement-pos: "Movement (Pos)"
+      movement-pos-rot: "Movement (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Attack"
+      swing: "Swing (Arm)"
+      digging: "Digging"
+      block-place: "Block Place"
+    started: "§bPaketimonitor mängijale §f%player% §7alustas §7(%seconds%s)"
+    stopped: "§cPaketimonitor lõpetatud."
+    packet: "§8[§bPakett§8] §f%packet%"
+
+  dupeip:
+    usage: "§cKasutus: /dupeip <mängija>"
+    empty-database: "§cMängijate andmebaas on tühi."
+    status-online: "§aVõrgus"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7Nähtud: {lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7Sihtmärk: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§aOnline§8] §8[§7Offline§8] §8[§cBanned§8] §8[§eMuted§8] §8[§4IPBanned§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§cKasutus: /achallucination <mängija>"
+    removed: "§aHallutsinatsiooni üksused eemaldatud."
+    spawned: "§aHallutsinatsiooni üksused loodud."
+
+  deviceban:
+    usage: "§cKasutus: /deviceban <mängija> [põhjus|unban] [aeg]"
+    unbanned: "§a[KryonAC] Seade eemaldati välisest mustast nimekirjast."
+    saved: "§7[§b!§7] §f{player} seade blokeeritud {duration} ja salvestatud andmebaasi"
+    default-reason: "Protokolli rikkumine"
+    default-duration: "Alaline"
+
+  aclogs:
+    usage: "§cKasutus: /aclogs <mängija>"
+    no-data: "§cMängijal pole salvestatud andmeid."
+    header: "§b§lKryonAC §8» §fLogid: §b{player} §7(Viimased 24h) §8- §7{count} hoiatust"
+    no-alerts: " §7Viimase 24 tunni jooksul pole hoiatusi."
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §bKontroll: §f{check}
+      §bTüüp: §f{type}
+      §bVL: §f{vl}
+      §bInfo: §f{info}
+      §bAeg: §f{time}
+    hover-click: "§eKliki vaatamiseks!"
+
+  debug:
+    header: "§b=== KryonAC Silumisinfo ==="
+    vl: "§7» Sinu VL: §f{vl}"
+    ping: "§7» Ping: §f{ping}ms"
+    location: "§7» Asukoht: §f{location}"
+    gamemode: "§7» Mängurežiim: §f{gamemode}"
+    brand: "§7» Kliendibränd: §b{brand}"
+    exempt: "§7» Erand: §f{exempt}"
+    tps: "§7» Serveri TPS: §a{tps}"
+
+  allownoalerts:
+    usage: "§cKasutus: /allownoalerts <mängija>"
+    feedback: "§3Mängija §b%player% §3ei käivita enam KryonAC hoiatusi. §7(Vaikuse kilp)"
+
+  allowalerts:
+    usage: "§cKasutus: /allowalerts <mängija>"
+    feedback: "§bMängija §f%player% §bhakkab uuesti KryonAC hoiatusi käivitama. §7(Kilp eemaldatud)"
+
+  entity:
+    header: "§bÜksuste analüüs:"
+    total: "§7» Üksusi maailmas kokku: §f{count}"
+    nearby: "§7» Lähedal asuvad üksused (32 plokki): §f{count}"
+    chunks: "§7» Laaditud tükid: §f{count}"
+
+  maxpps:
+    set: "§aMaksimaalsed paketid sekundis määratud: §f{pps}"
+    view: "§bMaksimaalsed paketid sekundis: §f{pps}"
+
+  spectate:
+    usage: "§cKasutus: /spectate <mängija>"
+    feedback: "§bOled muutunud külmunud hingeks, kes lendab läbi tuisu."
+
+  pastperfection:
+    status:
+      green: "§a✓ LEGIT"
+      yellow: "§e⚠ JÄLGIMINE"
+      orange: "§6⚠⚠ VALVE"
+      red: "§c✗ KAHTLANE"
+
+report:
+  reason-hint: "<põhjus>"
+
+chat:
+  anti-swear: "§8» §cSinu sõnum külmutati ja purunes — see sisaldas keelatud termineid!"
+  staff-chat-format: "§b[TöötajateVestlus] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(Vaikne)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "päeva tagasi"
+    hours: "tundi tagasi"
+    minutes: "minutit tagasi"
+    just-now: "Just praegu"
+
+  device-unban-msg: "§a[KryonAC] §f§b{target} §fseade unbanitud."
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7on seadme-bänninud §f{target}"
+    reason: "§c§l» §7Põhjus: §f{reason}"
+    duration: "§c§l» §7Kestus: §f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §dSeadmebänn\n\n§7Sinu seade on bännitud.\n§7Põhjus: §f{reason}\n§7Kestus: §f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §bLumetormi kilp\n\n§7Ebatavaline paketirämps tuvastatud (PPS: {pps})\n§7Oled paigutatud §bLiustiku järjekorda §7viivituse vältimiseks.\n\n§7Võid tagasi tulla: §e{seconds} sekundi pärast §8(Järjekord)"
+    prelogin-kick: "§c§lKRYONAC\n\n§7Sinu konto on endiselt igijääs külmunud.\n§7Oota oma järjekorda.\n\n§7Järelejäänud aeg: §e{seconds}s"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7Tuvastati massiline mängijate sisenemine serverisse.\n§7Teid paigutati §bGlacier Queue §7-ks, et hoida server stabiilne.\n\n§7Saate uuesti liituda: §e{seconds} sekundi pärast §8(Järjekorras)"
+
+  crash:
+    reason-position: "Position exploit (NaN/Infinity)"
+    reason-position-rotation: "Position/Rotation exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §bKrahhi kilp\n\n§7Sind eemaldati rikutud pakettide saatmise eest.\n§7Tuvastati: §e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7Seade serverist isoleeritud.\n§7Põhjus: §f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §bPing: §f{ping}ms
+      §bInfo: §f{info}
+      §bTuvastamine: §f{check_kind}
+      §bVL: §f{total_vl}
+
+      §eKliki vaatamiseks!
+    first-join:
+      text: "§7[Esimene liitumine]"
+      hover: |-
+        §bEsimene liitumine: §f{time_ago}
+        §bKuupäev: §f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7liitus kasutades §e{brand} §7| Versioon: §e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7kasutab §c{brand} §8(teadaolev petuklient) §7| Versioon: §e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

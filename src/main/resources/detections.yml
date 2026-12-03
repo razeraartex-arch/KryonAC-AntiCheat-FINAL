@@ -1,0 +1,316 @@
+# ═══════════════════════════════════════════════════════════════════════
+# KryonAC Detection Thresholds Configuration
+# All thresholds used by detection checks can be customized here
+# Changes require a plugin reload (/kryonac reload)
+# ═══════════════════════════════════════════════════════════════════════
+
+# ── Physics Engine ──
+# Movement prediction engine (physics simulator)
+prediction:
+  # Movement prediction engine — "velocity" (stateful physics, recommended) or "legacy" (bounds)
+  engine: velocity
+  # velocity engine tolerance envelopes (smaller = stricter, risk of FP; larger = more lenient)
+  velocity-horizontal-eps: 0.02
+  velocity-vertical-eps: 0.10
+  horizontal-tolerance: 0.06
+  vertical-tolerance: 0.15
+  ping-tolerance-factor: 0.00015
+  # Packet input (1.21.2+ PLAYER_INPUT) ? zero WASD + movement = speed cheat
+  no-input-horizontal-threshold: 0.06
+  attack-packet-window-ms: 120
+
+# PredictionGuard — packet-primary physics guard (Netty-thread safe)
+predictionguard:
+  horizontal-threshold: 0.04
+  vertical-threshold: 0.30
+  ping-tolerance-factor: 0.00006
+  flag-buffer: 4
+  flag-cooldown-ms: 1200
+  horizontal-eps: 0.02
+  vertical-eps: 0.10
+
+# ── COMBAT CHECKS ──
+
+# KillAura Detection (all sub-checks in one section)
+killaura:
+  yaw-history: 8
+  angle-diff-history: 30
+  gcd-history: 50
+  gcd-min-deltas: 12
+  gcd-combat-window-ms: 2000
+  perfect-aim-violations: 5
+  consistent-aim-violations: 5
+  perfect-aim-threshold: 3.0
+  consistent-aim-threshold: 6.0
+  multi-target-violations: 4
+  multi-target-distance: 5.0
+  yaw-gcd-min: 0.025
+  yaw-gcd-max: 1.0
+  gcd-violations: 4
+  rotation-reset-threshold: 0.05
+  rotation-reset-violations: 3
+  swing-grace-ms: 100
+  missing-swing-violations: 3
+  no-rotation-yaw-threshold: 2.0
+  no-rotation-violations: 4
+  attack-behind-angle: 175.0
+  attack-behind-violations: 5
+  incompatible-state-violations: 3
+  rapid-switch-violations: 3
+  rapid-switch-ms: 150
+
+# ── WORLD & MOVEMENT CHECKS ──
+
+# Scaffold Detection
+scaffold:
+  expand-length-threshold: 4
+  tower-height-threshold: 3
+  rotate-body-threshold: 30.0
+  rotate-head-threshold: 15.0
+  invalid-yaw-threshold: 30.0
+  invalid-pitch-threshold: 25.0
+  suspicious-placements: 5
+  max-suspicious-in-row: 3
+
+# Speed Detection
+speed:
+  walk-bpt: 0.221
+  sprint-bpt: 0.287
+  sneak-bpt: 0.065
+  swim-bpt: 0.155
+  sprint-swim-bpt: 0.240
+  ice-multiplier: 4.0
+  blue-ice-multiplier: 8.0
+  soul-sand-reduction: 0.8
+
+# Fly Detection
+fly:
+  ground-ticks-for-reset: 3
+  no-fall-ascent-violations: 8
+  ascent-rate: 0.15
+  near-ground-dist: 0.8
+  air-buffer-ticks: 5
+  max-threshold: 2.0
+  hover-accel: 0.001
+  hover-ticks: 5
+  prediction-vertical-threshold: 0.45
+  prediction-horizontal-threshold: 0.25
+
+# Timer Detection
+timer:
+  threshold-a: 1.75
+  threshold-b: 1.55
+  threshold-c: 1.40
+  short-window-threshold: 1.50
+  sub-vl-burst-threshold: 15
+  max-sigma: 20.0
+  short-sigma-threshold: 15.0
+  vanilla-walk-speed: 4.317
+  vanilla-sprint-speed: 5.612
+  distance-tolerance: 0.5
+  distance-flag-ratio: 1.15
+
+# AutoClicker Detection
+autoclicker:
+  min-cps: 12
+  max-cps: 20
+  burst-threshold: 3
+  pattern-threshold: 0.1
+
+# Reach Detection
+reach:
+  max-reach-survival: 3.3
+  max-reach-creative: 6.0
+  blatant-reach: 3.6
+  moderate-reach: 3.3
+  subtle-reach: 3.1
+  tier-a-buffer: 4
+  tier-b-buffer: 6
+  tier-c-buffer: 8
+  buffer-decay-interval: 1000
+  horizontal-reach-reduction: 0.1
+  ping-compensation-factor: 0.003
+  ping-limit: 400
+  velocity-hitbox-expansion: 0.015
+
+# Velocity Detection (input-subtracted knockback validation)
+velocity:
+  horizontal-reduction-threshold: 0.001
+  vertical-reduction-threshold: 0.001
+  no-velocity-threshold: 0.001
+  # Horizontal knockback below this magnitude is ignored (weaker than a slime push)
+  min-knockback: 0.15
+  # Ticks between the knockback and the first evaluated move
+  min-ticks: 2
+  max-ticks: 10
+  # Observed/expected knockback ratio outside [low, high] is a violation.
+  # The tick tolerance widens the band proportionally to the expected magnitude.
+  anti-knockback-ratio: 0.55
+  increased-velocity-ratio: 1.45
+  tick-tolerance: 0.09
+  # Extra tolerance granted when a non-player (phantom, zombie, arrow) hit
+  mob-hit-tolerance: 0.12
+  mob-window-ms: 2000
+  # Consecutive violating ticks before a tier A flag
+  violation-buffer: 3
+  violation-decay: 2
+  # Vanilla walking contribution per tick, used to subtract the player's own input
+  walk-speed: 0.221
+  sprint-speed: 0.287
+  sneak-speed: 0.065
+  velocity-decay-factor: 0.91
+
+# NoFall Detection
+nofall:
+  fall-distance-threshold: 3.0
+  no-damage-threshold: 0.5
+
+# Jesus Detection
+jesus:
+  liquid-walk-threshold: 3
+
+# Phase Detection
+phase:
+  player-width: 0.6
+  player-height: 1.8
+  player-height-sneak: 1.5
+  half-width: 0.3
+  piston-grace-ticks: 5
+
+# PingSpoof Detection
+pingspoof:
+  impossible-drop-threshold: 150
+  large-change-threshold: 250
+  stuck-ping-threshold: 3
+
+# LagSimulation Detection
+lagsimulation:
+  gap-threshold-ms: 400
+  max-speed-per-tick: 0.65
+  max-vertical-per-tick: 0.80
+  max-vertical-up-per-tick: 0.55
+
+# WeirdPackets Detection
+weirdpackets:
+  impossible-delta: 20.0
+  large-delta: 10.0
+  moderate-delta: 5.0
+
+# Criticals Detection
+criticals:
+  crit-chance-threshold: 0.8
+  min-fall-distance: 0.01
+
+# Hitbox Detection
+hitbox:
+  hitbox-expand-threshold: 0.5
+
+# NoWeb Detection (Wurst NoWeb zeroes the cobweb slowdown)
+noweb:
+  max-web-speed: 0.08
+  consecutive-threshold: 5
+  ping-limit: 300
+
+# FastPlace Detection (Wurst FastPlace sets right-click delay to 0)
+fastplace:
+  min-gap-ms: 55
+  consecutive-threshold: 10
+  ping-limit: 300
+
+# FastUse Detection
+fastuse:
+  min-use-time: 10
+
+# FastBow Detection
+fastbow:
+  min-charge-time: 10
+
+# FastLadder Detection
+fastladder:
+  max-climb-speed: 0.15
+
+# GroundSpoof Detection
+groundspoof:
+  max-ground-spoof-ticks: 5
+
+# HeadRotation Detection
+headrotation:
+  max-head-rotation-speed: 20.0
+
+# InvalidSprint Detection
+invalidsprint:
+  sprint-while-blocking: true
+  sprint-while-eating: true
+  sprint-while-sneaking: true
+
+# AntiFire Detection
+antifire:
+  fire-immune-ticks: 100
+
+# AirJump Detection
+airjump:
+  max-air-jumps: 1
+
+# AutoArmor Detection
+autoarmor:
+  min-armor-time: 10
+
+# AutoSoup Detection
+autosoup:
+  min-soup-time: 10
+
+# AutoTool Detection
+autotool:
+  switch-threshold: 5
+
+# FastBreak Detection
+fastbreak:
+  min-break-time: 50
+
+# Nuker Detection
+nuker:
+  blocks-per-second: 20
+
+# Jump Detection
+jump:
+  max-heights: "0.42,0.55,0.75,1.0,1.25"
+  y-gcd-min: 0.001
+  height-tolerance: 0.50
+
+# NoSlowdown Detection
+noslowdown:
+  max-slowdown-factor: 0.08
+
+# Spider Detection
+spider:
+  max-climb-speed: 0.15
+
+# LongJump Detection
+longjump:
+  max-jump-distance: 6.0
+
+# Blatant Detection
+blatant:
+  blatant-threshold: 10
+
+# TPClick Detection
+tpclick:
+  max-teleport-distance: 5
+  a-violations: 5
+  b-violations: 3
+  click-timeout-ms: 1000
+  max-angle: 15
+
+# BotActing Detection (experimental)
+botacting:
+  rotation-window: 40
+  rotation-stddev: 1
+  a-violations: 20
+  b-violations: 10
+  c-violations: 5
+  idle-time-ms: 3000
+  max-no-idle: 5
+
+# AimAssist Detection
+aimassist:
+  max-aim-assist-angle: 5.0

@@ -1,0 +1,31 @@
+# KryonAC Punishment Configuration
+# Reload with /kryonac reload
+
+punishments:
+  # Global thresholds (apply to all checks unless overridden below)
+  warn-threshold: 30
+  warn-message: "&e[AC] Suspicious activity! Next violation = kick!"
+  kick-threshold: 70
+  kick-message: "&cYou have been kicked for suspicious activity."
+  ban-threshold: 150
+  ban-message: "&cYou have been banned! Appeal at discord.gg/example"
+  ban-duration: "permanent"
+
+  # Per-check overrides (if matched, bypasses global thresholds)
+  specific-punishments:
+    autoclicker:
+      action: "kick"
+      threshold: 3
+    killaura:
+      action: "ban"
+      threshold: 2
+    fly:
+      action: "kick"
+      threshold: 2
+    blatant:
+      action: "ban"
+      threshold: 1
+
+  # Score decay (alerts decrease over time)
+  score-decay-minutes: 5
+  decay-amount: 2

@@ -1,0 +1,241 @@
+# KryonAC - हिमनद शैली संदेश
+no-permission: "§3तुम्हारे लिए हवा बहुत ठंडी है। §8(§cअनुमति नहीं§8)"
+plugin:
+  enabled: "§bKryonAC §f{version} §7- §aशुरू हो गया!"
+  disabled: "§cKryonAC बंद हुआ।"
+  reloaded: "§bKryonAC §f- पुनः लोड पूरा हुआ।"
+  listeners-registering: "KryonAC श्रोताओं को पंजीकृत किया जा रहा है..."
+  listeners-registered: "सभी सुरक्षा कवच और जाँच पंजीकृत हो गए।"
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§cकेवल खिलाड़ी इस आदेश का उपयोग कर सकते हैं।"
+  player-not-found: "§cखिलाड़ी नहीं मिला।"
+  player-never-seen: "§cयह खिलाड़ी सर्वर पर कभी नहीं आया।"
+  error-saving: "§cडेटा सहेजने में त्रुटि!"
+  alerts-on: "§bसूचनाएँ §aचालू"
+  alerts-off: "§bसूचनाएँ §cबंद"
+  verbose-on: "§bVerbose §aON §7(aap har flag dekhenge)"
+  verbose-off: "§bVerbose §cOFF"
+  kryonacspl: "§f§bKryon के §fप्लगइन देखे जा रहे हैं..."
+  testkb: "§bफ्रीज़ आवेग §f%player% §bको भेजा गया, §1खिलाड़ी को मैन्युअल जाँचें।"
+  reload: "§3§bKryonAC §3को बार-बार पिघलाना और जमाना।"
+  report: "§fआपने एक स्नोबॉल फेंका है। §bधन्यवाद, हम इसकी जाँच करेंगे!"
+  report-alert: "§b[KryonAC] §f%reporter% §7ने §f%target% §7को §f%reason% §7के लिए रिपोर्ट किया §7(गंभीरता: %severity%)"
+  staffmode: "§bआप अंटार्कटिका में प्रवेश कर चुके हैं। (स्टाफ़मोड चालू)..."
+  staffmode-exit: "§7अंटार्कटिका से बाहर निकल रहे हैं (स्टाफ़मोड बंद)..."
+  info: "§f§bKryonAC का §fमूल प्रदर्शित किया जा रहा है:"
+  ping: "§fखिलाड़ी: §b%player% §7| §fपिंग: §b%ping%ms §f| बैंडविड्थ: §3%mbps% Mbps"
+  version: "§3KryonAC का संस्करण: §b%version%"
+  lang-changed: "§fभाषा सेट की गई: §b%lang%"
+  delay-set: "§bसूचना विलंब §f%delay%ms §bपर सफलतापूर्वक सेट हुआ।"
+  invalid-number: "§cअमान्य संख्या। कृपया एक वैध संख्यात्मक मान दें।"
+  acstatus: "§bKryonAC §f§aऑनलाइन §fहै और §b{players} §fखिलाड़ियों को §b{worlds} §fदुनियाओं पर सुरक्षित कर रहा है। §7संस्करण: {version}"
+  usage-alertsdelay: "§cउपयोग: /alertsdelay <मिलीसेकंड>"
+  usage-testkb: "§cउपयोग: /testkb <खिलाड़ी> <कमज़ोर/मध्यम/मज़बूत>"
+  usage-languageset: "§cउपयोग: /languageset <भाषा>"
+  usage-report: "§cउपयोग: /report <खिलाड़ी> <कारण>"
+  help-header: "§b§lKryonAC §8» §fउपलब्ध आदेश"
+  help-reload: "§7/kryonac reload §8- §fजमे हुए कोर को पुनः लोड करें"
+  help-version: "§7/kryonac version §8- §fबर्फ संस्करण जाँचें"
+  help-info: "§7/kryonac info §8- §fहिमनद आँकड़े देखें"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §fशीतदंश का निदान करें"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lKryonAC समस्या निवारण"
+  alerts-verify: "§7आपको चैट में चेक अलर्ट मिलेंगे। नीचे एक टेस्ट अलर्ट भेजा गया।"
+  alerts-test-info: "टेस्ट अलर्ट — आपका अलर्ट चैनल काम कर रहा है।"
+  alerts-console-enabled: "§7सभी अलर्ट सर्वर कंसोल में भी लॉग होते हैं।"
+  kryonac-testalert-sent: "§aटेस्ट अलर्ट भेजा गया!"
+  kryonac-unknown-subcommand: "§cअज्ञात उप-कमांड।"
+  kryonac-testalert-info: "/kryonac testalert से टेस्ट अलर्ट"
+  acstatus-simple: "§bस्थिति: §aऑनलाइन | संस्करण: {version}"
+  aclogs-hover-line: "§bचेक: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§bसभी का धन्यवाद!"
+
+  kryonac:
+    reload-success: "§aKryonAC पूरी तरह से पुनः लोड हो गया! §7(मुख्य कोर संरक्षित)"
+    info:
+      header: "§bKryonAC - उन्नत सुरक्षा"
+      status: "§7» स्थिति: §aऑनलाइन और सुरक्षित"
+      engine: "§7» मुख्य इंजन: §fपैकेट-आधारित जाँच"
+      checks: "§7» सक्रिय जाँच: §fगतिविधि, युद्ध, दुनिया, पैकेट"
+      ai: "§7» AI इंजन: §bपास्टपरफेक्शन §7(सक्रिय)"
+      devs: "§7» डेवलपर्स: §fKryonAC टीम"
+    troubleshoot:
+      version: "§7» प्लगइन संस्करण: §b{version}"
+      server: "§7» सर्वर सॉफ़्टवेयर: §f{server}"
+      packetevents: "§7» PacketEvents कोर: {status}"
+      luckperms: "§7» LuckPerms कोर: {status}"
+      alerts: "§7» सक्रिय सूचना प्राप्ति: §f{count} स्टाफ़र"
+      brands: "§7» संग्रहीत क्लाइंट ब्रांड: §f{count} खिलाड़ी"
+      language: "§7» लोड की गई भाषा: §b{language}"
+      status-active: "§aसक्रिय"
+      status-error: "§cत्रुटि / अनुपस्थित"
+      status-missing: "§cअनुपस्थित"
+
+  receivepackets:
+    usage: "§cउपयोग: /receivepackets <खिलाड़ी> §7(स्निफ़र टॉगल करने के लिए)"
+    enabled: "§7पैकेट समस्या निवारण §aसक्रिय §7हुआ §b{player} §7के लिए। चैट देखें!"
+    disabled: "§7पैकेट समस्या निवारण §cनिष्क्रिय §7हुआ §b{player} §7के लिए"
+    format: "§8[§bस्निफ़र§8] §f{player} §7» §b{action} §8| §7पिंग: §e{ping}ms"
+    actions:
+      movement-pos: "Movement (Pos)"
+      movement-pos-rot: "Movement (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Attack"
+      swing: "Swing (Arm)"
+      digging: "Digging"
+      block-place: "Block Place"
+    started: "§bपैकेट मॉनिटर §f%player% §7के लिए शुरू हुआ §7(%seconds%s)"
+    stopped: "§cपैकेट निगरानी समाप्त।"
+    packet: "§8[§bपैकेट§8] §f%packet%"
+
+  dupeip:
+    usage: "§cउपयोग: /dupeip <खिलाड़ी>"
+    empty-database: "§cखिलाड़ी डेटाबेस खाली है।"
+    status-online: "§aऑनलाइन"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7देखा गया: {lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7लक्ष्य: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§aऑनलाइन§8] §8[§7ऑफलाइन§8] §8[§cप्रतिबंधित§8] §8[§eम्यूट§8] §8[§4IP प्रतिबंधित§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§cउपयोग: /achallucination <खिलाड़ी>"
+    removed: "§aमतिभ्रम इकाइयाँ हटाई गईं।"
+    spawned: "§aमतिभ्रम इकाइयाँ स्पॉन की गईं।"
+
+  deviceban:
+    usage: "§cउपयोग: /deviceban <खिलाड़ी> [कारण|अनबैन] [समय]"
+    unbanned: "§a[KryonAC] डिवाइस बाहरी ब्लैकलिस्ट से हटा दिया गया।"
+    saved: "§7[§b!§7] §f{player} का डिवाइस {duration} के लिए प्रतिबंधित और डेटाबेस में सहेजा गया"
+    default-reason: "प्रोटोकॉल उल्लंघन"
+    default-duration: "स्थायी"
+
+  aclogs:
+    usage: "§cउपयोग: /aclogs <खिलाड़ी>"
+    no-data: "§cखिलाड़ी का कोई रिकॉर्डेड डेटा नहीं है।"
+    header: "§b§lKryonAC §8» §fलॉग: §b{player} §7(पिछले 24 घंटे) §8- §7{count} सूचनाएँ"
+    no-alerts: " §7पिछले 24 घंटों में कोई सूचना नहीं।"
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §bजाँच: §f{check}
+      §bप्रकार: §f{type}
+      §bVL: §f{vl}
+      §bजानकारी: §f{info}
+      §bसमय: §f{time}
+    hover-click: "§eदेखने के लिए क्लिक करें!"
+
+  debug:
+    header: "§b=== KryonAC डीबग जानकारी ==="
+    vl: "§7» आपका VL: §f{vl}"
+    ping: "§7» पिंग: §f{ping}ms"
+    location: "§7» स्थान: §f{location}"
+    gamemode: "§7» गेममोड: §f{gamemode}"
+    brand: "§7» क्लाइंट ब्रांड: §b{brand}"
+    exempt: "§7» छूट प्राप्त: §f{exempt}"
+    tps: "§7» सर्वर TPS: §a{tps}"
+
+  allownoalerts:
+    usage: "§cउपयोग: /allownoalerts <खिलाड़ी>"
+    feedback: "§3खिलाड़ी §b%player% §3अब KryonAC सूचनाएँ ट्रिगर नहीं करेगा। §7(मौन की ढाल)"
+
+  allowalerts:
+    usage: "§cउपयोग: /allowalerts <खिलाड़ी>"
+    feedback: "§bखिलाड़ी §f%player% §bअब फिर से KryonAC सूचनाएँ ट्रिगर करेगा। §7(ढाल हटा दी गई)"
+
+  entity:
+    header: "§bइकाई विश्लेषण:"
+    total: "§7» दुनिया में कुल इकाइयाँ: §f{count}"
+    nearby: "§7» पास की इकाइयाँ (32 ब्लॉक): §f{count}"
+    chunks: "§7» लोडेड चंक्स: §f{count}"
+
+  maxpps:
+    set: "§aअधिकतम पैकेट प्रति सेकंड सेट: §f{pps}"
+    view: "§bअधिकतम पैकेट प्रति सेकंड: §f{pps}"
+
+  spectate:
+    usage: "§cउपयोग: /spectate <खिलाड़ी>"
+    feedback: "§bआप एक जमी हुई आत्मा बन गए हैं, बर्फ़ीले तूफ़ान में उड़ रहे हैं।"
+
+  pastperfection:
+    status:
+      green: "§a✓ वैध"
+      yellow: "§e⚠ निगरानी"
+      orange: "§6⚠⚠ सावधान"
+      red: "§c✗ संदिग्ध"
+
+report:
+  reason-hint: "<कारण>"
+
+chat:
+  anti-swear: "§8» §cआपका संदेश जम गया और टूट गया — इसमें निषिद्ध शब्द थे!"
+  staff-chat-format: "§b[स्टाफ़चैट] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(मौन)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "दिन पहले"
+    hours: "घंटे पहले"
+    minutes: "मिनट पहले"
+    just-now: "अभी अभी"
+
+  device-unban-msg: "§a[KryonAC] §f§b{target} §fका डिवाइस अनबैन हुआ।"
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7ने §f{target} §7को डिवाइस-बैन किया"
+    reason: "§c§l» §7कारण: §f{reason}"
+    duration: "§c§l» §7अवधि: §f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §dडिवाइस बैन\n\n§7आपका डिवाइस बैन कर दिया गया है।\n§7कारण: §f{reason}\n§7अवधि: §f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §bबर्फ़ीली ढाल\n\n§7असामान्य पैकेट स्पैम पाया गया (PPS: {pps})\n§7आपको §bहिमनद कतार §8में रखा गया है ताकि लैग से बचा जा सके।\n\n§7आप §e{seconds} सेकंड §8में वापस आ सकते हैं §8(कतार)"
+    prelogin-kick: "§c§lKRYONAC\n\n§7आपका खाता अभी भी स्थायी हिम में जमा हुआ है।\n§7कतार में अपनी बारी का इंतज़ार करें।\n\n§7शेष समय: §e{seconds}s"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7सर्वर पर बड़ी संख्या में खिलाड़ियों के आने का पता चला।\n§7सर्वर को स्थिर रखने के लिए आपको §bGlacier Queue §7में रखा गया है।\n\n§7आप फिर से जुड़ सकते हैं: §e{seconds} सेकंड में §8(कतार में)"
+
+  crash:
+    reason-position: "Position exploit (NaN/Infinity)"
+    reason-position-rotation: "Position/Rotation exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §bक्रैश ढाल\n\n§7आपको दूषित पैकेट भेजने के लिए हटाया गया है।\n§7पता चला: §e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7डिवाइस सर्वर से अलग कर दिया गया।\n§7कारण: §f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §bपिंग: §f{ping}ms
+      §bजानकारी: §f{info}
+      §bपता लगाना: §f{check_kind}
+      §bVL: §f{total_vl}
+
+      §eदेखने के लिए क्लिक करें!
+    first-join:
+      text: "§7[पहली बार आगमन]"
+      hover: |-
+        §bपहली बार आया: §f{time_ago}
+        §bतारीख: §f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7ने §e{brand} §7का उपयोग करके जुड़ किया §7| संस्करण: §e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7§c{brand} §7का उपयोग कर रहा है §8(ज्ञात चीट क्लाइंट) §7| संस्करण: §e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

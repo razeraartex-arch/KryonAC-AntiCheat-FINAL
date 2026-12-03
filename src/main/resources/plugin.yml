@@ -1,0 +1,108 @@
+name: KryonAC
+description: Advanced AntiCheat with sophisticated detection engine
+version: "4.0.0"
+api-version: '1.21'
+main: com.kryonac.kryonAC.KryonAC
+load: POSTWORLD
+authors: [ RazerAartex ]
+website: https://sites.google.com/view/kryonac-anticheat/home-page
+softdepend: [packetevents, ProtocolLib, PlaceholderAPI]
+
+channels:
+  - "kryonac:alert"
+  - "kryonac:transfer"
+
+commands:
+  kryonac:
+    description: Main command for KryonAC
+    usage: /kryonac <reload/info/troubleshoot/login/uuid/halluc/plugins>
+    aliases: [ kac ]
+  alerts:
+    description: Toggle visibility of alerts
+    usage: /alerts
+    permission: kryonac.alerts
+    aliases: [ kac-alerts ]
+  alertsdelay:
+    description: Set delay between alerts in milliseconds
+    usage: /alertsdelay <milliseconds>
+    permission: kryonac.admin
+  aclogs:
+    description: View player alert history
+    usage: /aclogs <player>
+    permission: kryonac.staff
+  report:
+    description: Report a player to online staff
+    usage: /report <player> <reason>
+  spectate:
+    description: Spectate a suspected player
+    usage: /spectate <player>
+    permission: kryonac.staff
+    aliases: [ kacspectate ]
+  staffmode:
+    description: Toggle staff mode
+    usage: /staffmode
+    permission: kryonac.staff
+  ping:
+    description: Check your ping or another player's ping
+    usage: /ping [player]
+    permission: kryonac.use
+  applylang:
+    description: Apply pending language change by restarting
+    usage: /applylang
+    permission: kryonac.admin
+  languageset:
+    description: Translate and set plugin language
+    usage: /languageset <lang>
+    permission: kryonac.changelang
+  dupeip:
+    description: Check for alternative accounts on the same IP
+    usage: /dupeip <player>
+    permission: kryonac.staff
+  deviceban:
+    description: Ban a player's device/IP
+    usage: /deviceban <player> <reason>
+    permission: kryonac.admin
+
+permissions:
+  kryonac.admin:
+    description: Access to all KryonAC admin commands
+    default: false
+    children:
+      - kryonac.staff
+      - kryonac.alerts
+      - kryonac.bypass
+      - kryonac.changelang
+  kryonac.staff:
+    description: Access to staff commands
+    default: false
+    children:
+      - kryonac.alerts
+  kryonac.alerts:
+    description: Receive KryonAC alerts
+    default: false
+  kryonac.use:
+    description: Basic KryonAC access
+    default: true
+  kryonac.report:
+    description: Can report players
+    default: true
+  kryonac.bypass:
+    description: Bypass KryonAC checks
+    default: false
+  kryonac.antiswear:
+    description: Bypass anti-swear filter
+    default: false
+  kryonac.ban:
+    description: Ban players for cheating
+    default: false
+  kryonac.getuuid:
+    description: Get a player's UUID
+    default: false
+  kryonac.changelang:
+    description: Change and translate plugin language
+    default: false
+  kryonac.fullplay:
+    description: Generate FullPlay 3D replay links
+    default: false
+    children:
+      - kryonac.staff

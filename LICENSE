@@ -1,0 +1,27 @@
+END USER LICENSE AGREEMENT
+
+KryonAC AntiCheat Plugin
+Effective Date: 2026
+Version: pre-release-3.5
+
+By downloading, installing, or using KryonAC ("the Plugin"), you ("the User") agree to be bound by this End User License Agreement ("Agreement"). If you do not agree to the terms herein, do not download, install, or use the Plugin.
+
+KryonAC is an anticheat and screenshare plugin for Minecraft servers running Paper or Spigot 1.21 and above. It detects unauthorized client modifications, provides cheat detection across combat, movement, world, and packet categories, and includes staff tools for manual investigation including screenshare, spectate, and replay functionality.
+
+Subject to the terms of this Agreement, you are granted a non-exclusive, non-transferable, revocable license to use the Plugin on any server you own or administrate. You may configure the Plugin through its YAML configuration files. Configuration is permitted and expected.
+
+You may not redistribute, resell, sublicense, lease, or otherwise transfer the Plugin or any portion of its source code to any third party. You may not claim ownership of the Plugin or any associated intellectual property. You may not decompile, reverse-engineer, disassemble, or otherwise attempt to derive the source code of the Plugin's compiled binaries. You may not remove, alter, or circumvent any anti-tamper, integrity verification, or protection mechanisms within the Plugin. You may not use the Plugin on more servers than the number of licenses purchased.
+
+KryonAC is provided "as is." If the Plugin is obtained through legitimate channels and is found to be non-functional or corrupted upon delivery, the author will provide Absolute Support at no additional cost. To request warranty support, the User must provide a screenshot of the purchased article on BuiltByBit or proof of purchase from an authorized marketplace. Without valid proof of purchase, the warranty will not apply and no support will be provided. This warranty does not apply if the Plugin has been modified, tampered with, decompiled, or reverse-engineered, or if it was obtained through piracy, unauthorized redistribution, or any channel other than the official purchase platform. The author expressly disclaims all liability for server performance degradation, data loss or corruption, and any direct, indirect, incidental, special, or consequential damages arising from the use or inability to use the Plugin.
+
+The server owner bears sole responsibility for how KryonAC is configured and used on their server, including but not limited to staff training, punishment decisions such as bans and kicks, and compliance with all applicable laws and platform rules. The author exercises no control over server administration and accepts no liability for actions taken by server staff.
+
+Any unauthorized modification, decompilation, or reverse-engineering of the Plugin may cause it to brick and become permanently inoperable. The same consequence applies if the Plugin is obtained through piracy or unauthorized redistribution. If your copy becomes bricked for any such reason, no refunds will be issued, and no unbricking service, fix, or support will be provided. The sole remedy is to reinstall a legitimate, unmodified copy of the Plugin obtained from the official marketplace. You operate the Plugin at your own risk. Respect these terms, or risk losing access entirely.
+
+You may configure the Plugin through its YAML configuration files. Any modification to the source code, if provided, is undertaken entirely at your own risk and will void any warranty described herein.
+
+The author reserves the right to update or modify this Agreement at any time without prior notice. Continued use of the Plugin following any such changes constitutes acceptance of the revised Agreement.
+
+For support, warranty claims, or inquiries, contact the author through the official BuiltByBit vendor page.
+
+All rights reserved. KryonAC and its associated intellectual property remain the exclusive property of the author.

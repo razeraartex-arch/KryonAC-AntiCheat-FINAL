@@ -1,0 +1,32 @@
+# Build output
+target/
+dependency-reduced-pom.xml
+original-*.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Temp
+*.tmp
+*.bak
+*.swp
+*~
+
+# Compass (legacy)
+.compass/

@@ -1,0 +1,26 @@
+# troubleshoot.yml — KryonAC Offline Troubleshooting Configuration
+# This runs BEFORE the server fully starts to fix critical issues
+# that would otherwise prevent you from joining (e.g. repeating command blocks running /stop)
+
+auto-fix-on-startup: true
+
+# ── Command Block Killer (offline) ──
+# If a repeating command block is spamming /stop, enable this to auto-disable them on startup
+# so you can actually join and fix things properly
+command-blocks:
+  kill-on-startup: false
+  scan-worlds:
+    - world
+    - world_nether
+    - world_the_end
+  disable-repeating-only: true
+
+# ── Safe Mode ──
+# Disables all detection checks, only anti-crash remains.
+# Use when the anticheat itself is causing crashes or conflicts.
+safe-mode:
+  enabled: false
+
+# ── Startup Repairs ──
+# Automatically fix common config / file issues on every startup.
+auto-repair-on-startup: false

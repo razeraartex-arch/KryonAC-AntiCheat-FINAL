@@ -1,0 +1,238 @@
+# KryonAC - رسائل نمط الجليد والقطب الشمالي
+no-permission: "§3الرياح باردة جداً عليك. §8(§cصلاحية مفقودة§8)"
+plugin:
+  enabled: "§bKryonAC §fv{version} §7- §aانطلق!"
+  disabled: "§cKryonAC متوقف."
+  reloaded: "§bKryonAC §f- إعادة التحميل اكتملت."
+  listeners-registering: "جاري تسجيل مستمعي KryonAC..."
+  listeners-registered: "تم تسجيل جميع الدروع الواقية والفحوصات."
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§cفقط اللاعبون يمكنهم تنفيذ هذا الأمر."
+  player-not-found: "§cاللاعب غير موجود."
+  player-never-seen: "§cاللاعب لم يدخل الخادم مسبقاً."
+  error-saving: "§cخطأ في حفظ البيانات!"
+  alerts-on: "§bالتنبيهات §aمفعّلة"
+  alerts-off: "§bالتنبيهات §cمطفأة"
+  verbose-on: "§bVerbose §aمفعّل §7(satara ala'i kul alta'ie)"
+  verbose-off: "§bVerbose §cمعطّل"
+  kryonacspl: "§fجاري عرض §bإضافات Kryon §f..."
+  testkb: "§bتم إرسال نبضة التجميد إلى §f%player%§b، §1تحقق من اللاعب يدوياً."
+  reload: "§3جاري الذوبان والتجميد §bKryonAC §3بشكل متكرر."
+  report: "§fلقد رميت كرة ثلجية. §bشكراً لك، سنتحقق منها!"
+  report-alert: "§b[KryonAC] §f%reporter% §7أبلغ عن §f%target% §7بسبب §f%reason% §7(الخطورة: %severity%)"
+  staffmode: "§bلقد دخلت للتو إلى القارة القطبية. (وضع الطاقم مفعّل)..."
+  staffmode-exit: "§7مغادرة القارة القطبية (وضع الطاقم معطّل)..."
+  info: "§fجاري عرض §bجوهر KryonAC §f:"
+  ping: "§fاللاعب: §b%player% §7| §fالبينغ: §b%ping%ms §f| النطاق الترددي: §3%mbps% Mbps"
+  version: "§3نسخة KryonAC: §b%version%"
+  lang-changed: "§fاللغة تم تعيينها إلى: §b%lang%"
+  delay-set: "§bتم تعيين تأخير التنبيه إلى §f%delay%ms §bبنجاح."
+  invalid-number: "§cرقم غير صالح. الرجاء استخدام قيمة رقمية صحيحة."
+  acstatus: "§bKryonAC §fهو §aمتصل §fويحمي §b{players} §fلاعباً في §b{worlds} §fعالماً. §7الإصدار: {version}"
+  usage-alertsdelay: "§cالاستخدام: /alertsdelay <ميلي ثانية>"
+  usage-testkb: "§cالاستخدام: /testkb <لاعب> <weak/medium/strong>"
+  usage-languageset: "§cالاستخدام: /languageset <لغة>"
+  usage-report: "§cالاستخدام: /report <لاعب> <سبب>"
+  help-header: "§b§lKryonAC §8» §fالأوامر المتاحة"
+  help-reload: "§7/kryonac reload §8- §fإعادة تشغيل النواة المتجمدة"
+  help-version: "§7/kryonac version §8- §fالتحقق من نسخة الجليد"
+  help-info: "§7/kryonac info §8- §fعرض إحصائيات النهر الجليدي"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §fتشخيص عضة الصقيع"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lحل مشكلات KryonAC"
+  alerts-verify: "§7ستتلقى تنبيهات الفحص في الدردشة. تم إرسال تنبيه تجريبي أدناه."
+  alerts-test-info: "تنبيه تجريبي — قناة التنبيهات تعمل."
+  alerts-console-enabled: "§7جميع التنبيهات تُسجّل أيضاً في كونسول الخادم."
+  kryonac-testalert-sent: "§aتم إرسال تنبيه تجريبي!"
+  kryonac-unknown-subcommand: "§cأمر فرعي غير معروف."
+  kryonac-testalert-info: "تنبيه تجريبي من /kryonac testalert"
+  acstatus-simple: "§bالحالة: §aمتصل | الإصدار: {version}"
+  aclogs-hover-line: "§bفحص: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§bشكراً للجميع!"
+
+  kryonac:
+    reload-success: "§aتم إعادة تحميل KryonAC بالكامل! §7(النواة الرئيسية محفوظة)"
+    info:
+      header: "§bKryonAC - حماية متقدمة"
+      status: "§7» الحالة: §aمتصل ويحمي"
+      engine: "§7» المحرك الأساسي: §fكشف قائم على الحزم"
+      checks: "§7» الفحوصات النشطة: §fحركة، قتال، عالم، حزم"
+      ai: "§7» محرك الذكاء الاصطناعي: §bPastPerfection §7(نشط)"
+      devs: "§7» المطورون: §fفريق KryonAC"
+    troubleshoot:
+      version: "§7» نسخة الإضافة: §b{version}"
+      server: "§7» برنامج الخادم: §f{server}"
+      packetevents: "§7» نواة PacketEvents: {status}"
+      luckperms: "§7» نواة LuckPerms: {status}"
+      alerts: "§7» استقبال التنبيهات النشط: §f{count} من الطاقم"
+      brands: "§7» العلامات المخزنة للعملاء: §f{count} لاعباً"
+      language: "§7» اللغة المحمّلة: §b{language}"
+
+  receivepackets:
+    usage: "§cالاستخدام: /receivepackets <لاعب> §7(لتبديل المتشمم)"
+    enabled: "§7حل مشكلات الحزم §aمفعّل §7لـ §b{player}§7. تحقق من الدردشة!"
+    disabled: "§7حل مشكلات الحزم §cمعطّل §7لـ §b{player}"
+    format: "§8[§bمتشمم§8] §f{player} §7» §b{action} §8| §7البينغ: §e{ping}ms"
+    actions:
+      movement-pos: "Movement (Pos)"
+      movement-pos-rot: "Movement (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Attack"
+      swing: "Swing (Arm)"
+      digging: "Digging"
+      block-place: "Block Place"
+    started: "§bمراقبة الحزم بدأت لـ §f%player% §7(%seconds%s)"
+    stopped: "§cمراقبة الحزم انتهت."
+    packet: "§8[§bحزمة§8] §f%packet%"
+
+  dupeip:
+    usage: "§cالاستخدام: /dupeip <لاعب>"
+    empty-database: "§cقاعدة بيانات اللاعبين فارغة."
+    status-online: "§aمتصل"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7آخر ظهور: {lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7الهدف: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§aمتصل§8] §8[§7غير متصل§8] §8[§cمحظور§8] §8[§eمكتوم§8] §8[§4محظور IP§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§cالاستخدام: /achallucination <لاعب>"
+    removed: "§aتمت إزالة كيانات الهلوسة."
+    spawned: "§aتم إنشاء كيانات الهلوسة."
+
+  deviceban:
+    usage: "§cالاستخدام: /deviceban <لاعب> [سبب|unban] [مدة]"
+    unbanned: "§a[KryonAC] تم إزالة الجهاز من القائمة السوداء الخارجية."
+    saved: "§7[§b!§7] §fتم حظر جهاز {player} لمدة {duration} وحفظه في قاعدة البيانات"
+    default-reason: "انتهاك البروتوكول"
+    default-duration: "دائم"
+
+  aclogs:
+    usage: "§cالاستخدام: /aclogs <لاعب>"
+    no-data: "§cلا توجد بيانات مسجلة لهذا اللاعب."
+    header: "§b§lKryonAC §8» §fالسجلات: §b{player} §7(آخر 24 ساعة) §8- §7{count} تنبيهاً"
+    no-alerts: " §7لا توجد تنبيهات في آخر 24 ساعة."
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §bالفحص: §f{check}
+      §bالنوع: §f{type}
+      §bVL: §f{vl}
+      §bمعلومات: §f{info}
+      §bالوقت: §f{time}
+    hover-click: "§eانقر للمشاهدة!"
+
+  debug:
+    header: "§b=== معلومات تصحيح KryonAC ==="
+    vl: "§7» VL الخاص بك: §f{vl}"
+    ping: "§7» البينغ: §f{ping}ms"
+    location: "§7» الموقع: §f{location}"
+    gamemode: "§7» وضع اللعبة: §f{gamemode}"
+    brand: "§7» علامة العميل: §b{brand}"
+    exempt: "§7» معفى: §f{exempt}"
+    tps: "§7» TPS الخادم: §a{tps}"
+
+  allownoalerts:
+    usage: "§cالاستخدام: /allownoalerts <لاعب>"
+    feedback: "§3اللاعب §b%player% §3لن يفعل تنبيهات KryonAC بعد الآن. §7(درع الصمت)"
+
+  allowalerts:
+    usage: "§cالاستخدام: /allowalerts <لاعب>"
+    feedback: "§bاللاعب §f%player% §bسيفعل تنبيهات KryonAC مرة أخرى. §7(تمت إزالة الدرع)"
+
+  entity:
+    header: "§bتحليل الكيانات:"
+    total: "§7» إجمالي الكيانات في العالم: §f{count}"
+    nearby: "§7» الكيانات القريبة (32 مكعب): §f{count}"
+    chunks: "§7» القطع المحمّلة: §f{count}"
+
+  maxpps:
+    set: "§aتم تعيين الحد الأقصى للحزم في الثانية إلى: §f{pps}"
+    view: "§bالحد الأقصى للحزم في الثانية: §f{pps}"
+
+  spectate:
+    usage: "§cالاستخدام: /spectate <لاعب>"
+    feedback: "§bلقد أصبحت جوهراً متجمداً، تحلق عبر العاصفة الثلجية."
+
+  pastperfection:
+    status:
+      green: "§a✓ شرعي"
+      yellow: "§e⚠ مراقبة"
+      orange: "§6⚠⚠ مراقبة مشددة"
+      red: "§c✗ مشبوه"
+
+report:
+  reason-hint: "<سبب>"
+
+chat:
+  anti-swear: "§8» §cرسالتك تجمدت وتحطمت — كانت تحتوي على كلمات ممنوعة!"
+  staff-chat-format: "§b[دردشة الطاقم] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(صامت)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "أيام مضت"
+    hours: "ساعات مضت"
+    minutes: "دقائق مضت"
+    just-now: "الآن للتو"
+
+  device-unban-msg: "§a[KryonAC] §fجهاز §b{target} §fتم فك حظره."
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7قام بحظر جهاز §f{target}"
+    reason: "§c§l» §7السبب: §f{reason}"
+    duration: "§c§l» §7المدة: §f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §dحظر جهاز\n\n§7جهازك محظور.\n§7السبب: §f{reason}\n§7المدة: §f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §bدرع العاصفة الثلجية\n\n§7تم اكتشاف إرسال غير طبيعي للحزم (PPS: {pps})\n§7تم وضعك في §bطابور النهر الجليدي §7لتجنب البطء.\n\n§7يمكنك العودة بعد: §e{seconds} ثوانٍ §8(طابور)"
+    prelogin-kick: "§c§lKRYONAC\n\n§7حسابك لا يزال متجمداً في التربة الصقيعية.\n§7انتظر دورك في الطابور.\n\n§7الوقت المتبقي: §e{seconds}ث"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7تم اكتشاف دخول جماعي للاعبين إلى الخادم.\n§7تم وضعك في §bGlacier Queue §7للحفاظ على استقرار الخادم.\n\n§7يمكنك العودة خلال: §e{seconds} ثانية §8(في الطابور)"
+
+  crash:
+    reason-position: "Position exploit (NaN/Infinity)"
+    reason-position-rotation: "Position/Rotation exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §bدرع الانهيار\n\n§7تم طردك لإرسال حزم تالفة.\n§7الكشف: §e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7الجهاز معزول عن الخادم.\n§7السبب: §f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §bالبينغ: §f{ping}ms
+      §bمعلومات: §f{info}
+      §bالكشف: §f{check_kind}
+      §bVL: §f{total_vl}
+
+      §eانقر للمشاهدة!
+    first-join:
+      text: "§7[أول دخول]"
+      hover: |-
+        §bأول دخول: §f{time_ago}
+        §bالتاريخ: §f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7دخل باستخدام §e{brand} §7| الإصدار: §e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7يستخدم §c{brand} §8(عميل غش معروف) §7| الإصدار: §e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

@@ -1,0 +1,241 @@
+# KryonAC - 极地风格消息
+no-permission: "§3寒风对你而言过于刺骨。 §8(§c缺少权限§8)"
+plugin:
+  enabled: "§bKryonAC §fv{version} §7- §a已启动！"
+  disabled: "§cKryonAC 已禁用。"
+  reloaded: "§bKryonAC §f- 重载完成。"
+  listeners-registering: "正在注册 KryonAC 监听器..."
+  listeners-registered: "所有防护盾和检测已注册。"
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§c只有玩家才能执行此命令。"
+  player-not-found: "§c未找到该玩家。"
+  player-never-seen: "§c服务器从未见过该玩家。"
+  error-saving: "§c保存数据时出错！"
+  alerts-on: "§b警报 §a开启"
+  alerts-off: "§b警报 §c关闭"
+  verbose-on: "§bVerbose §a开启 §7(你将看到每个标记)"
+  verbose-off: "§bVerbose §c关闭"
+  kryonacspl: "§f查看 §bKryon 的 §f插件列表..."
+  testkb: "§b冻结冲击已发送至 §f%player%§b，§1请手动验证该玩家。"
+  reload: "§3反复融化和冻结 §bKryonAC §3核心。"
+  report: "§f你刚刚扔出了一个雪球。 §b谢谢，我们会核实！"
+  report-alert: "§b[KryonAC] §f%reporter% §7举报了 §f%target% §7原因：§f%reason% §7(严重程度：%severity%)"
+  staffmode: "§b你已进入南极洲。(StaffMode 开启)..."
+  staffmode-exit: "§7离开南极洲 (StaffMode 关闭)..."
+  info: "§f展示 §bKryonAC 的 §f核心："
+  ping: "§f玩家：§b%player% §7| §f延迟：§b%ping%ms §f| 带宽：§3%mbps% Mbps"
+  version: "§3KryonAC 版本：§b%version%"
+  lang-changed: "§f语言已设置为：§b%lang%"
+  delay-set: "§b警报延迟已设置为 §f%delay%ms §b成功。"
+  invalid-number: "§c无效数字。请使用有效的数值。"
+  acstatus: "§bKryonAC §f§a在线 §f保护着 §b{players} §f名玩家，位于 §b{worlds} §f个世界。 §7版本：{version}"
+  usage-alertsdelay: "§c用法：/alertsdelay <毫秒>"
+  usage-testkb: "§c用法：/testkb <玩家> <weak/medium/strong>"
+  usage-languageset: "§c用法：/languageset <语言>"
+  usage-report: "§c用法：/report <玩家> <原因>"
+  help-header: "§b§lKryonAC §8» §f可用命令"
+  help-reload: "§7/kryonac reload §8- §f重新加载冰封核心"
+  help-version: "§7/kryonac version §8- §f查看寒冰版本"
+  help-info: "§7/kryonac info §8- §f查看冰川统计"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §f诊断冻伤"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lKryonAC 故障诊断"
+  alerts-verify: "§7你将在聊天中收到检测警报。下方已发送测试警报。"
+  alerts-test-info: "测试警报 — 你的警报通道正常。"
+  alerts-console-enabled: "§7所有警报也会记录到服务器控制台。"
+  kryonac-testalert-sent: "§a测试警报已发送！"
+  kryonac-unknown-subcommand: "§c未知子命令。"
+  kryonac-testalert-info: "来自 /kryonac testalert 的测试警报"
+  acstatus-simple: "§b状态: §a在线 | 版本: {version}"
+  aclogs-hover-line: "§b检测: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§b感谢大家！"
+
+  kryonac:
+    reload-success: "§aKryonAC 已完全重载！ §7(主核心已保留)"
+    info:
+      header: "§bKryonAC - 高级防护"
+      status: "§7» 状态：§a在线 & 保护中"
+      engine: "§7» 核心引擎：§f基于数据包的检测"
+      checks: "§7» 活跃检测项：§f移动、战斗、世界、数据包"
+      ai: "§7» AI 引擎：§bPastPerfection §7(活跃)"
+      devs: "§7» 开发者：§fKryonAC 团队"
+    troubleshoot:
+      version: "§7» 插件版本：§b{version}"
+      server: "§7» 服务端软件：§f{server}"
+      packetevents: "§7» PacketEvents 核心：{status}"
+      luckperms: "§7» LuckPerms 核心：{status}"
+      alerts: "§7» 活跃警报接收：§f{count} 名工作人员"
+      brands: "§7» 已存储的客户端品牌：§f{count} 名玩家"
+      language: "§7» 已加载语言：§b{language}"
+      status-active: "§a活跃"
+      status-error: "§c错误 / 缺失"
+      status-missing: "§c缺失"
+
+  receivepackets:
+    usage: "§c用法：/receivepackets <玩家> §7(切换数据包嗅探)"
+    enabled: "§7数据包故障排除 §a已激活 §7针对 §b{player}§7。查看聊天！"
+    disabled: "§7数据包故障排除 §c已停用 §7针对 §b{player}"
+    format: "§8[§b嗅探器§8] §f{player} §7» §b{action} §8| §7延迟：§e{ping}ms"
+    actions:
+      movement-pos: "Movement (Pos)"
+      movement-pos-rot: "Movement (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Attack"
+      swing: "Swing (Arm)"
+      digging: "Digging"
+      block-place: "Block Place"
+    started: "§b数据包监控已启动，针对 §f%player% §7(%seconds%秒)"
+    stopped: "§c数据包监控已结束。"
+    packet: "§8[§b数据包§8] §f%packet%"
+
+  dupeip:
+    usage: "§c用法：/dupeip <玩家>"
+    empty-database: "§c玩家数据库为空。"
+    status-online: "§a在线"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7最后上线：{lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7目标: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§a在线§8] §8[§7离线§8] §8[§c封禁§8] §8[§e禁言§8] §8[§4IP封禁§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§c用法：/achallucination <玩家>"
+    removed: "§a已移除幻觉实体。"
+    spawned: "§a已生成幻觉实体。"
+
+  deviceban:
+    usage: "§c用法：/deviceban <玩家> [原因|unban] [时间]"
+    unbanned: "§a[KryonAC] 设备已从外部黑名单中移除。"
+    saved: "§7[§b!§7] §f{player} 的设备已封禁 {duration} 并保存到数据库"
+    default-reason: "违反协议"
+    default-duration: "永久"
+
+  aclogs:
+    usage: "§c用法：/aclogs <玩家>"
+    no-data: "§c该玩家没有记录数据。"
+    header: "§b§lKryonAC §8» §f日志：§b{player} §7(最近24小时) §8- §7{count} 条警报"
+    no-alerts: " §7最近24小时内没有警报。"
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §b检测：§f{check}
+      §b类型：§f{type}
+      §bVL：§f{vl}
+      §b信息：§f{info}
+      §b时间：§f{time}
+    hover-click: "§e点击观战！"
+
+  debug:
+    header: "§b=== KryonAC 调试信息 ==="
+    vl: "§7» 你的VL：§f{vl}"
+    ping: "§7» 延迟：§f{ping}ms"
+    location: "§7» 位置：§f{location}"
+    gamemode: "§7» 游戏模式：§f{gamemode}"
+    brand: "§7» 客户端品牌：§b{brand}"
+    exempt: "§7» 是否豁免：§f{exempt}"
+    tps: "§7» 服务器 TPS：§a{tps}"
+
+  allownoalerts:
+    usage: "§c用法：/allownoalerts <玩家>"
+    feedback: "§3玩家 §b%player% §3将不再触发 KryonAC 警报。 §7(静默之盾)"
+
+  allowalerts:
+    usage: "§c用法：/allowalerts <玩家>"
+    feedback: "§b玩家 §f%player% §b将再次触发 KryonAC 警报。 §7(护盾已移除)"
+
+  entity:
+    header: "§b实体分析："
+    total: "§7» 世界中实体总数：§f{count}"
+    nearby: "§7» 附近实体(32格范围内)：§f{count}"
+    chunks: "§7» 已加载区块：§f{count}"
+
+  maxpps:
+    set: "§a每秒最大数据包数已设置为：§f{pps}"
+    view: "§b每秒最大数据包数：§f{pps}"
+
+  spectate:
+    usage: "§c用法：/spectate <玩家>"
+    feedback: "§b你化为了冰霜精华，在暴风雪中翱翔。"
+
+  pastperfection:
+    status:
+      green: "§a✓ 正常"
+      yellow: "§e⚠ 监控"
+      orange: "§6⚠⚠ 观察"
+      red: "§c✗ 可疑"
+
+report:
+  reason-hint: "<原因>"
+
+chat:
+  anti-swear: "§8» §c你的消息已被冻结并粉碎——其中包含违禁词！"
+  staff-chat-format: "§b[StaffChat] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(静默)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "天前"
+    hours: "小时前"
+    minutes: "分钟前"
+    just-now: "刚刚"
+
+  device-unban-msg: "§a[KryonAC] §f设备 §b{target} §f已解封。"
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7设备封禁了 §f{target}"
+    reason: "§c§l» §7原因：§f{reason}"
+    duration: "§c§l» §7时长：§f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §d设备封禁\n\n§7你的设备已被封禁。\n§7原因：§f{reason}\n§7时长：§f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §b暴风雪护盾\n\n§7检测到异常数据包洪水(PPS：{pps})\n§7你已被放入 §b冰川队列 §7以避免卡顿。\n\n§7你可以在 §e{seconds} 秒后返回 §8(队列)"
+    prelogin-kick: "§c§lKRYONAC\n\n§7你的账号仍冻结在永冻层中。\n§7请等待队列轮到你。\n\n§7剩余时间：§e{seconds}秒"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7检测到大量玩家加入服务器。\n§7您已被放入 §bGlacier Queue §7 以保持服务器稳定。\n\n§7您可以在: §e{seconds} 秒后重新加入 §8(排队)"
+
+  crash:
+    reason-position: "Position exploit (NaN/Infinity)"
+    reason-position-rotation: "Position/Rotation exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §b崩溃护盾\n\n§7你因发送损坏的数据包已被移除。\n§7检测到：§e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7设备已与服务器隔离。\n§7原因：§f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §b延迟：§f{ping}ms
+      §b信息：§f{info}
+      §b检测：§f{check_kind}
+      §bVL：§f{total_vl}
+
+      §e点击观战！
+    first-join:
+      text: "§7[首次加入]"
+      hover: |-
+        §b首次加入：§f{time_ago}
+        §b日期：§f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7使用 §e{brand} §7加入游戏 §7| 版本：§e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7正在使用 §c{brand} §8(已知作弊客户端) §7| 版本：§e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

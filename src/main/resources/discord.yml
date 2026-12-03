@@ -1,0 +1,21 @@
+discord:
+  enabled: false
+  webhook-url: ""
+  bot-name: "KryonAC Bot"
+  bot-avatar: ""
+  notifications:
+    flag: true
+    kick: true
+    ban: true
+    staff-actions: true
+  colors:
+    flag: "FFA500"
+    flag-tier:
+      a: "FF4444"
+      b: "FFA500"
+      c: "808080"
+    kick: "FF0000"
+    ban: "8B0000"
+  mentions:
+    ban: "@here"
+    flag: ""

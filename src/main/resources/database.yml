@@ -1,0 +1,20 @@
+database:
+  database-type: SQLite
+  database-address: localhost
+  port: 3306
+  database-name: kryonac
+  username: root
+  password: ""
+
+store:
+  player-data: true
+  alerts: true
+  kicks: true
+  bans: true
+  staff-actions: true
+  ai-review:
+    store-results: true
+
+cleanup:
+  enabled: true
+  days: 30

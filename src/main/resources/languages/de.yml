@@ -1,0 +1,241 @@
+# KryonAC - Arktische Gletscher-Nachrichten
+no-permission: "§3Der eisige Wind ist zu kalt für dich. §8(§cFehlende Berechtigung§8)"
+plugin:
+  enabled: "§bKryonAC §fv{version} §7- §aGletscher erwacht!"
+  disabled: "§cKryonAC deaktiviert."
+  reloaded: "§bKryonAC §f- Neuladen abgeschlossen."
+  listeners-registering: "Registriere KryonAC-Eishorizonte..."
+  listeners-registered: "Alle Schutzschilde und Gletscherspalten registriert."
+  console-alert: "[KryonAC] {player} -> {check} VL: {vl}"
+
+commands:
+  player-only: "§cNur Spieler können diesen Befehl ausführen."
+  player-not-found: "§cSpieler nicht in der Schneewehe gefunden."
+  player-never-seen: "§cSpieler nie auf dem Server gesichtet."
+  error-saving: "§cFehler beim Speichern der Eisdaten!"
+  alerts-on: "§bAlarme §aEIN"
+  alerts-off: "§bAlarme §cAUS"
+  verbose-on: "§bVerbose §aAN §7(du siehst jedes Flag)"
+  verbose-off: "§bVerbose §cAUS"
+  alerts-verify: "§7Du erhältst Check-Alerts im Chat. Ein Test-Alert wurde unten gesendet."
+  alerts-test-info: "Test-Alert — dein Alert-Kanal funktioniert."
+  alerts-console-enabled: "§7Alle Alerts werden auch in der Server-Konsole protokolliert."
+  kryonacspl: "§fBetrachte §bKryons §fEis-Pluginliste..."
+  testkb: "§bFrost-Impuls an §f%player%§b gesendet, §1Spieler manuell prüfen."
+  reload: "§3Schmelzen und Wiedergefrieren §bKryonAC §3wiederholt."
+  report: "§fDu hast einen Schneeball geworfen. §bDanke, wir prüfen es!"
+  report-alert: "§b[KryonAC] §f%reporter% §7meldete §f%target% §7wegen §f%reason% §7(Schwere: %severity%)"
+  staffmode: "§bDu hast die Arktis betreten. (StaffMode AN)..."
+  staffmode-exit: "§7Verlasse die Arktis (StaffMode AUS)..."
+  info: "§fDemonstration §bKryonACs §fEiskern:"
+  ping: "§fSpieler: §b%player% §7| §fPing: §b%ping%ms §f| Bandbreite: §3%mbps% Mbps"
+  version: "§3KryonACs Version: §b%version%"
+  lang-changed: "§fSprache geändert zu: §b%lang%"
+  delay-set: "§bAlarmverzögerung auf §f%delay%ms §berfolgreich gesetzt."
+  invalid-number: "§cUngültige Zahl. Bitte verwende einen gültigen Zahlenwert."
+  acstatus: "§bKryonAC §fist §aonline §fund schützt §b{players} §fSpieler auf §b{worlds} §fWelten. §7Version: {version}"
+  usage-alertsdelay: "§cVerwendung: /alertsdelay <millisekunden>"
+  usage-testkb: "§cVerwendung: /testkb <spieler> <schwach/mittel/stark>"
+  usage-languageset: "§cVerwendung: /languageset <sprache>"
+  usage-report: "§cVerwendung: /report <spieler> <grund>"
+  help-header: "§b§lKryonAC §8» §fVerfügbare Befehle"
+  help-reload: "§7/kryonac reload §8- §fGefrorenen Kern neuladen"
+  help-version: "§7/kryonac version §8- §fEisversion prüfen"
+  help-info: "§7/kryonac info §8- §fGletscherstatistiken anzeigen"
+  help-troubleshoot: "§7/kryonac troubleshoot §8- §fFrostbeulen diagnostizieren"
+  troubleshoot-header: "§8§m--------------------------------------------------"
+  troubleshoot-title: "§b§lKryonAC Fehlersuche"
+  kryonac-testalert-sent: "§aTest-Alert gesendet!"
+  kryonac-unknown-subcommand: "§cUnbekannter Unterbefehl."
+  kryonac-testalert-info: "Test-Alert von /kryonac testalert"
+  acstatus-simple: "§bStatus: §aONLINE | Version: {version}"
+  aclogs-hover-line: "§bCheck: §f{check}\n§bVL: §f{vl}"
+  superthanks: "§bDanke an alle!"
+
+  kryonac:
+    reload-success: "§aKryonAC wurde vollständig neugeladen! §7(Hauptkern erhalten)"
+    info:
+      header: "§bKryonAC - Fortgeschrittener Eisschild"
+      status: "§7» Status: §aOnline & Beschützt"
+      engine: "§7» Kernmaschine: §fPaketbasierte Erkennung"
+      checks: "§7» Aktive Prüfungen: §fBewegung, Kampf, Welt, Pakete"
+      ai: "§7» KI-Maschine: §bPastPerfection §7(Aktiv)"
+      devs: "§7» Entwickler: §fKryonAC Team"
+    troubleshoot:
+      version: "§7» Plugin-Version: §b{version}"
+      server: "§7» Server-Software: §f{server}"
+      packetevents: "§7» PacketEvents Kern: {status}"
+      luckperms: "§7» LuckPerms Kern: {status}"
+      alerts: "§7» Aktiver Alarmempfang: §f{count} Mitarbeiter"
+      brands: "§7» Gespeicherte Client-Marken: §f{count} Spieler"
+      language: "§7» Geladene Sprache: §b{language}"
+      status-active: "§aAKTIV"
+      status-error: "§cFEHLER / FEHLT"
+      status-missing: "§cFEHLT"
+
+  receivepackets:
+    usage: "§cVerwendung: /receivepackets <spieler> §7(Zum Umschalten des Schnüfflers)"
+    enabled: "§cPaketfehlersuche §aaktiviert §7für §b{player}§7. Prüfe den Chat!"
+    disabled: "§cPaketfehlersuche §cdeaktiviert §7für §b{player}"
+    format: "§8[§bSchnüffler§8] §f{player} §7» §b{action} §8| §7Ping: §e{ping}ms"
+    actions:
+      movement-pos: "Bewegung (Pos)"
+      movement-pos-rot: "Bewegung (Pos+Rot)"
+      rotation: "Rotation"
+      attack: "Angriff"
+      swing: "Schwung (Arm)"
+      digging: "Graben"
+      block-place: "Block platzieren"
+    started: "§bPaketmonitor gestartet für §f%player% §7(%seconds%s)"
+    stopped: "§cPaketüberwachung beendet."
+    packet: "§8[§bPaket§8] §f%packet%"
+
+  dupeip:
+    usage: "§cVerwendung: /dupeip <spieler>"
+    empty-database: "§cSpielerdatenbank ist eine leere Schneewüste."
+    status-online: "§aOnline"
+    color-deviceban: "§5"
+    color-banned: "§c"
+    color-ipbanned: "§4"
+    color-online: "§a"
+    color-muted: "§e"
+    color-offline: "§7"
+    entry: " §8- {color}{name} §8[§7{brand}§8/§7{locale}§8/§7{version}§8] §8(§7Gesehen: {lastSeen}§8)"
+    header: "§8§m      §r §b§lKryonAC Dupe-IP §8§m      "
+    target: "§7Ziel: §f{target} §8(§7IP: §f{ip}§8)"
+    legend: "§8[§aOnline§8] §8[§7Offline§8] §8[§cBanned§8] §8[§eGedämmt§8] §8[§4IPBanned§8] §8[§5DeviceBan§8]"
+
+  achallucination:
+    usage: "§cVerwendung: /achallucination <spieler>"
+    removed: "§aHalluzinations-Entitäten entfernt."
+    spawned: "§aHalluzinations-Entitäten erzeugt."
+
+  deviceban:
+    usage: "§cVerwendung: /deviceban <spieler> [grund|unban] [zeit]"
+    unbanned: "§a[KryonAC] Gerät von der externen Eis-Sperrliste entfernt."
+    saved: "§7[§b!§7] §fGerät von {player} für {duration} gesperrt und in der Datenbank gespeichert"
+    default-reason: "Protokollverletzung"
+    default-duration: "Permanent"
+
+  aclogs:
+    usage: "§cVerwendung: /aclogs <spieler>"
+    no-data: "§cSpieler hat keine aufgezeichneten Eisdaten."
+    header: "§b§lKryonAC §8» §fProtokolle: §b{player} §7(Letzte 24h) §8- §7{count} Alarme"
+    no-alerts: " §7Keine Alarme in den letzten 24 Stunden."
+    format: " §8[§b{time}§8] §f{check}§b{type} §8| §fVL: §c{vl}"
+    hover: |-
+      §bPrüfung: §f{check}
+      §bTyp: §f{type}
+      §bVL: §f{vl}
+      §bInfo: §f{info}
+      §bZeit: §f{time}
+    hover-click: "§eKlicke zum Zuschauen!"
+
+  debug:
+    header: "§b=== KryonAC Debug-Eis ==="
+    vl: "§7» Dein VL: §f{vl}"
+    ping: "§7» Ping: §f{ping}ms"
+    location: "§7» Ort: §f{location}"
+    gamemode: "§7» Spielmodus: §f{gamemode}"
+    brand: "§7» Client-Marke: §b{brand}"
+    exempt: "§7» Ist ausgenommen: §f{exempt}"
+    tps: "§7» Server-TPS: §a{tps}"
+
+  allownoalerts:
+    usage: "§cVerwendung: /allownoalerts <spieler>"
+    feedback: "§3Der Spieler §b%player% §3löst keine KryonAC-Alarme mehr aus. §7(Schild der Stille)"
+
+  allowalerts:
+    usage: "§cVerwendung: /allowalerts <spieler>"
+    feedback: "§bDer Spieler §f%player% §blöst wieder KryonAC-Alarme aus. §7(Schild entfernt)"
+
+  entity:
+    header: "§bGletscher-Analyse:"
+    total: "§7» Gesamtanzahl in der Welt: §f{count}"
+    nearby: "§7» Nahe Entitäten (32 Blöcke): §f{count}"
+    chunks: "§7» Geladene Chunks: §f{count}"
+
+  maxpps:
+    set: "§aMaximale Pakete pro Sekunde gesetzt auf: §f{pps}"
+    view: "§bMaximale Pakete pro Sekunde: §f{pps}"
+
+  spectate:
+    usage: "§cVerwendung: /spectate <spieler>"
+    feedback: "§bDu bist ein Gefrorener Geist geworden und fliegst durch den Schneesturm."
+
+  pastperfection:
+    status:
+      green: "§a✓ ECHT"
+      yellow: "§e⚠ BEOBACHTEN"
+      orange: "§6⚠⚠ WACHEN"
+      red: "§c✗ VERDÄCHTIG"
+
+report:
+  reason-hint: "<grund>"
+
+chat:
+  anti-swear: "§8» §cDeine Nachricht wurde eingefroren und zerschellt — sie enthielt verbotene Begriffe!"
+  staff-chat-format: "§b[TeamChat] §f{player}§7: {message}"
+
+security:
+  prefix: "§8[§bKryonAC§8] "
+  silent: "§7(Stille)"
+  line: "§4§m--------------------------------------------------"
+  time:
+    days: "Tage her"
+    hours: "Stunden her"
+    minutes: "Minuten her"
+    just-now: "Eben jetzt"
+
+  device-unban-msg: "§a[KryonAC] §fGerät von §b{target} §fentbannt."
+  device-ban:
+    broadcast: "§c§l» §f{staff} §7hat §f{target} §7geräte-gesperrt"
+    reason: "§c§l» §7Grund: §f{reason}"
+    duration: "§c§l» §7Dauer: §f{duration}"
+  kick-screen: "§c§lKRYONAC §f- §dGerätesperre\n\n§7Dein Gerät wurde gesperrt.\n§7Grund: §f{reason}\n§7Dauer: §f{duration}"
+
+  antibot:
+    kick-message: "§c§lKRYONAC §f- §bSchneesturmschild\n\n§7Abnormaler Paket-Spam erkannt (PPS: {pps})\n§7Du wurdest in die §bGletscher-Warteschlange §7gesetzt, um Lag zu vermeiden.\n\n§7Du kannst in §e{seconds} Sekunden §8(Warteschlange) §7zurückkehren."
+    prelogin-kick: "§c§lKRYONAC\n\n§7Dein Konto ist noch im Permafrost eingefroren.\n§7Warte auf deine Position in der Warteschlange.\n\n§7Verbleibende Zeit: §e{seconds}s"
+    wave-kick: "§c§lKRYONAC §f- §bGlacier Shield\n\n§7Massenansturm von Spielern auf dem Server erkannt.\n§7Du wurdest in die §bGlacier Queue §7eingereiht, um den Server stabil zu halten.\n\n§7Du kannst in: §e{seconds} Sekunden wieder beitreten §8(In der Reihe)"
+
+  crash:
+    reason-position: "Positions-Exploit (NaN/Infinity)"
+    reason-position-rotation: "Positions-/Rotations-Exploit (NaN/Infinity)"
+    kick-message: "§c§lKRYONAC §f- §bAbsturzschild\n\n§7Du wurdest wegen korrupter Pakete entfernt.\n§7Erkannt: §e{reason}"
+
+  deviceban:
+    kick-message: "§c§lKRYONAC\n\n§7Gerät vom Server isoliert.\n§7Grund: §f{reason}"
+
+  alerts:
+    format: "§b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{total_vl}§8) §7{short_info} "
+    verbose-format: "§8[§cVERBOSE§8] §b[{world}] §f{player} §8> §f{check} §b{type} §8(VL: §f{vl}§8) §7{info}"
+    hover: |-
+      §bPing: §f{ping}ms
+      §bInfo: §f{info}
+      §bErkennung: §f{check_kind}
+      §bVL: §f{total_vl}
+
+      §eKlicke zum Zuschauen!
+    first-join:
+      text: "§7[Erster Beitritt]"
+      hover: |-
+        §bErster Beitritt: §f{time_ago}
+        §bDatum: §f{date}
+
+    brand-join: "§8[§bKryonAC§8] §f{player} §7trat mit §e{brand} §7bei §7| Version: §e{version}"
+    brand-flagged: "§8[§cKryonAC§8] §c⚠ §f{player} §7verwendet §c{brand} §8(bekannter Cheat-Client) §7| Version: §e{version}"
+
+    ai:
+      review-header: "§8[§bAI§8] §f{player}"
+      conclusion-cheat: "§c✗ CHEAT"
+      conclusion-legit: "§a✓ LEGIT"
+      conclusion-false: "§e⚠ FALSE ALERT"
+      hover: "§b§lAI Review for {player}\n§7{flags_count} flag(s) accumulated\n\n§bConclusion: {conclusion_color}{conclusion}\n\n§bThinking:\n{thinking}\n\n§bReasoning:\n{reasoning}\n\n§eClick to spectate!"
+      no-key: "§8[§bKryonAC§8] §cAI Review is enabled but no API key is configured. Set 'ai-review.api-key' in config.yml"
+      api-error: "§8[§bKryonAC§8] §cAI Review API error: {error}"
+      queue-warning: "§8[§bKryonAC§8] §eAI Review queue is full ({size} pending), skipping this batch"
+      discord-embed-title: "AI Review: {player}"
+      discord-embed-desc: "Conclusion: {conclusion}\n\nReasoning: {reasoning}"
+
+

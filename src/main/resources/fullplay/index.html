@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KryonAC &middot; FullPlay Replay Viewer</title>
+<style>
+:root{--gold:#ffd94a;--green:#55ff55;--yellow:#ffff55;--red:#ff5555;--aqua:#55ffff;}
+*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Segoe UI',Tahoma,sans-serif;color:#fff;}
+#stage{position:fixed;inset:0;}
+canvas{display:block;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-track{background:#121212;}
+::-webkit-scrollbar-thumb{background:#4a4a4a;border:2px solid #121212;border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:#666;}
+
+#loading{position:fixed;inset:0;z-index:1000;background:#101010;display:flex;align-items:center;justify-content:center;}
+#loadingCard{text-align:center;max-width:640px;width:90vw;}
+#loadingCard h1{color:var(--gold);font-size:clamp(24px,5vw,46px);text-shadow:2px 2px 0 #3a2500,5px 5px 0 rgba(0,0,0,.7);letter-spacing:3px;}
+#loadingCard .sub{color:var(--aqua);font-size:12px;letter-spacing:7px;margin:8px 0 34px;text-shadow:1px 1px 0 #001118;}
+#loadBarWrap{width:min(560px,88vw);margin:0 auto;border:3px solid #3f3f3f;outline:2px solid #000;background:#080808;padding:3px;}
+#loadFill{height:18px;width:0%;transition:width .22s linear;background:linear-gradient(180deg,#8bd635,#5f9e1f 55%,#4c8017);box-shadow:inset 0 0 10px rgba(160,255,90,.5);}
+#loadText{color:#ddd;font-size:13px;margin-top:14px;letter-spacing:1px;}
+#loadHint{color:#6f6f6f;font-size:12px;margin-top:9px;font-style:italic;}
+
+#topbar{position:fixed;top:0;left:0;right:0;height:50px;z-index:200;background:rgba(12,12,12,.92);border-bottom:2px solid #3d3d3d;display:flex;align-items:center;gap:10px;padding:0 12px;}
+#brand{display:flex;flex-direction:column;line-height:1.25;margin-right:10px;white-space:nowrap;}
+#brand .a{color:var(--gold);font-size:14px;letter-spacing:1px;text-shadow:1px 1px 0 #000;}
+#brand .b{color:var(--aqua);font-size:9px;letter-spacing:3px;}
+#tokenInput{flex:1;max-width:300px;height:27px;background:#0a0a0a;border:2px solid #3d3d3d;color:#fff;padding:0 9px;font-size:13px;outline:none;font-family:inherit;}
+#tokenInput:focus{border-color:var(--gold);}
+.mcbtn{height:27px;padding:0 13px;color:#fff;background:linear-gradient(180deg,#8a8a8a,#666 55%,#555);border:1px solid #444;border-top-color:#9e9e9e;border-left-color:#9e9e9e;border-bottom-width:3px;border-bottom-color:#222;font-family:inherit;font-size:12px;cursor:pointer;letter-spacing:.5px;white-space:nowrap;}
+.mcbtn:hover{filter:brightness(1.15);}
+.mcbtn:active{border-bottom-width:1px;transform:translateY(2px);}
+.mcbtn.gold{background:linear-gradient(180deg,#f4d068,#d4a72e 55%,#b28a1c);border-color:#8a6510;border-top-color:#ffe98a;}
+.mcbtn.dark{background:linear-gradient(180deg,#4a4a4a,#2e2e2e 55%,#222);border-color:#161616;border-top-color:#5f5f5f;}
+.btnRound{width:34px;padding:0!important;text-align:center;font-size:13px;}
+#topRight{margin-left:auto;display:flex;align-items:center;gap:10px;}
+#clockBox{background:#0a0a0a;border:2px solid #3d3d3d;padding:5px 10px;font-size:13px;color:var(--gold);}
+#fpsBox{font-size:11px;color:#777;}
+
+#side{position:fixed;top:58px;right:10px;bottom:64px;width:300px;z-index:150;flex-direction:column;gap:8px;display:flex;}
+.panel{background:rgba(14,14,14,.93);border:2px solid #333;display:flex;flex-direction:column;min-height:0;}
+.phead{padding:9px 12px;font-size:11px;letter-spacing:2px;color:var(--gold);background:linear-gradient(180deg,#2a2a22,#1a1a16);border-bottom:2px solid #2a2a27;display:flex;justify-content:space-between;align-items:center;}
+.phead .mini{color:#666;font-size:10px;letter-spacing:0;}
+.tabRow{display:flex;border-bottom:1px solid #2a2a27;}
+.tab{flex:1;text-align:center;padding:8px 0;font-size:11px;color:#a99f7f;background:#191918;cursor:pointer;border-right:1px solid #2a2a27;transition:background .12s,color .12s;}
+.tab:last-child{border-right:none;}
+.tab:hover{color:#fff;background:#232322;}
+.tab.on{background:#2e2a15;color:var(--gold);}
+.body{overflow-y:auto;flex:1;min-height:0;padding:8px;display:none;}
+.body.on{display:block;}
+.lbl{font-size:10px;color:#777;letter-spacing:1px;margin:6px 2px 8px;}
+
+.plItem{display:flex;align-items:center;gap:7px;padding:6px 7px;margin-bottom:3px;background:#1d1d1d;border:1px solid #333;cursor:pointer;}
+.plItem:hover{background:#242424;}
+.plItem.sel{border-color:var(--gold);background:#2b2410;}
+.plItem .fc{width:24px;height:24px;border:2px solid #000;flex-shrink:0;background-size:cover;image-rendering:pixelated;}
+.plItem .nm{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.plItem .hp{font-size:10px;color:var(--green);white-space:nowrap;}
+.plItem .eye{width:22px;height:22px;background:#222;border:1px solid #444;text-align:center;line-height:20px;font-size:12px;color:#666;cursor:pointer;flex-shrink:0;}
+.plItem .eye.on{color:var(--green);}
+
+.evRow{padding:6px 8px;margin-bottom:3px;background:#1a1a10;border-left:3px solid var(--yellow);font-size:11px;line-height:1.6;cursor:pointer;}
+.evRow:hover{background:#25251a;}
+.evRow .t{color:var(--aqua);}
+.evRow .x{color:#8a8a8a;}
+
+.chatRow{padding:6px 8px;margin-bottom:3px;background:#131313;border:1px solid #2b2b2b;font-size:11px;line-height:1.5;word-break:break-word;}
+.chatRow .p{color:var(--aqua);}
+.chatRow .tm{color:#666;margin-right:6px;font-size:10px;}
+
+.infoKv{display:grid;grid-template-columns:96px 1fr;gap:3px 8px;font-size:11px;line-height:1.7;margin-top:4px;}
+.infoKv .k{color:#777;}
+.infoKv .v{color:#fff;word-break:break-all;}
+.infoKv .v.gold{color:var(--gold);}
+
+#hud{position:fixed;left:14px;bottom:72px;z-index:140;display:none;pointer-events:none;}
+#grid{display:inline-flex;gap:4px;align-items:center;}
+#grid .slot{width:40px;height:40px;background:#101010;border:2px solid #3a3a3a;position:relative;display:flex;align-items:center;justify-content:center;}
+#grid .slot .ico{font-size:19px;line-height:1;}
+#grid .slot .l{position:absolute;bottom:-13px;right:0;font-size:8px;color:#888;white-space:nowrap;}
+#hudStats{background:rgba(0,0,0,.62);border:2px solid #2d2d2d;padding:8px 12px;font-size:12px;line-height:1.8;min-width:270px;margin-top:14px;}
+#hudStats b{color:var(--gold);font-weight:normal;}
+#hudStats .g{color:var(--green);}
+#hudStats .r{color:var(--red);}
+#hpBar{font-size:15px;letter-spacing:1px;}
+
+#chatOverlay{position:fixed;left:14px;bottom:230px;z-index:120;width:min(520px,62vw);display:flex;flex-direction:column;gap:4px;pointer-events:none;}
+.chatToast{background:rgba(0,0,0,.62);border-left:2px solid var(--green);padding:5px 9px;font-size:11px;line-height:1.4;animation:slideIn .16s ease-out;max-width:100%;}
+.chatToast .p{color:var(--aqua);}
+@keyframes slideIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+#timeline{position:fixed;left:0;right:0;bottom:0;height:58px;z-index:220;background:rgba(10,10,10,.94);border-top:2px solid #3d3d3d;display:flex;align-items:center;gap:8px;padding:0 10px;}
+#tlNow{background:#0a0a0a;border:1px solid #333;padding:5px 8px;font-size:11px;color:var(--gold);min-width:84px;text-align:center;font-variant-numeric:tabular-nums;}
+#timeTotal{min-width:70px;font-size:11px;color:#777;text-align:center;font-variant-numeric:tabular-nums;}
+#timeWrap{flex:1;position:relative;height:100%;display:flex;align-items:center;}
+#scrub{flex:1;height:20px;position:relative;background:#0c0c0c;border:2px solid #2d2d2d;cursor:pointer;}
+#scrubFill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#6dae33,#3f7a1c);box-shadow:inset 0 0 8px #a0e85a;}
+#scrubDot{position:absolute;top:-4px;width:8px;height:28px;background:#fff;border:2px solid #555;transform:translateX(-50%);pointer-events:none;}
+#scrubMarks{position:absolute;inset:0;pointer-events:none;}
+.scrubMark{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.22);}
+.scrubMark.gold{background:var(--yellow);}
+#tlTip{position:absolute;bottom:0;left:0;background:#111;border:1px solid #444;padding:3px 8px;font-size:10px;color:#ddd;display:none;pointer-events:none;transform:translate(-50%,-28px);white-space:nowrap;}
+#speedWrap{display:flex;align-items:center;gap:5px;font-size:11px;color:#888;}
+#speedVal{width:56px;background:#0d0d0d;color:#fff;border:2px solid #333;font-size:12px;text-align:center;padding:3px;font-family:inherit;}
+
+#f3{position:fixed;left:10px;top:58px;z-index:260;background:rgba(10,20,10,.78);border:2px solid #1d3d1d;color:#b3f0b3;font-size:11px;line-height:1.75;padding:10px 13px;display:none;white-space:pre;font-family:Consolas,'Courier New',monospace;max-height:80vh;overflow:auto;}
+#dragHint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:120;background:rgba(0,0,0,.55);border:1px solid #333;padding:6px 14px;font-size:11px;color:#ccc;transition:opacity .6s;}
+
+.modalBg{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:500;display:none;align-items:center;justify-content:center;}
+.modalBg.open{display:flex;}
+.modal{background:linear-gradient(180deg,#2b2b2b,#1a1a1a);border:3px solid #4a4a4a;box-shadow:0 10px 40px rgba(0,0,0,.8);width:min(640px,92vw);max-height:86vh;display:flex;flex-direction:column;}
+.modal h2{padding:13px 18px;color:var(--gold);font-size:15px;letter-spacing:1px;border-bottom:2px solid #333;}
+.modal .mbody{padding:14px 18px;overflow-y:auto;font-size:12px;line-height:2.1;}
+.kbd{display:inline-block;background:#313131;border:1px solid #555;border-bottom-width:3px;padding:1px 7px;font-size:11px;margin:1px 2px;border-radius:2px;}
+.modal .mfoot{padding:12px 18px;text-align:center;border-top:2px solid #333;}
+#toastMsg{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:700;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;}
+.toast{background:#1a2a10;border:2px solid var(--green);color:#d7ffd7;padding:9px 15px;font-size:12px;max-width:560px;box-shadow:0 4px 16px rgba(0,0,0,.6);animation:slideIn .18s;}
+.toast.err{background:#2a1010;border-color:var(--red);color:#ffd7d7;}
+@media (max-width:900px){#side{width:250px;}}
+@media (max-width:640px){#side{display:none;}#dragHint{display:none;}}
+</style>
+</head>
+<body>
+
+<div id="loading"><div id="loadingCard">
+  <h1>KRYONAC</h1>
+  <div class="sub">FULLPLAY REPLAY VIEWER</div>
+  <div id="loadBarWrap"><div id="loadFill"></div></div>
+  <div id="loadText">Loading...</div>
+  <div id="loadHint"></div>
+</div></div>
+
+<div id="stage"></div>
+<div id="f3"></div>
+<div id="dragHint">drag to rotate &middot; scroll to zoom &middot; double-click a player to follow &middot; SPACE play/pause</div>
+
+<div id="topbar">
+  <div id="brand"><span class="a">KRYONAC</span><span class="b">FULLPLAY VIEWER</span></div>
+  <input id="tokenInput" placeholder="Replay token or #hash..." autocomplete="off" spellcheck="false">
+  <button class="mcbtn gold" id="btnLoad">LOAD</button>
+  <button class="mcbtn dark" id="btnTok">TOKENS</button>
+  <button class="mcbtn dark btnRound" id="btnHelp">?</button>
+  <div id="topRight">
+    <div id="clockBox">&#9728; 06:00</div>
+    <span id="fpsBox">-- fps</span>
+  </div>
+</div>
+
+<div id="side">
+  <div class="panel">
+    <div class="tabRow">
+      <div class="tab on" data-tab="players">PLAYERS</div>
+      <div class="tab" data-tab="events">EVENTS</div>
+      <div class="tab" data-tab="chat">CHAT</div>
+      <div class="tab" data-tab="info">INFO</div>
+    </div>
+    <div class="body on" id="b-players"><div class="lbl">no replay loaded</div></div>
+    <div class="body" id="b-events"><div class="lbl">block changes appear here</div></div>
+    <div class="body" id="b-chat"><div class="lbl">chat messages appear here</div></div>
+    <div class="body" id="b-info"></div>
+  </div>
+</div>
+
+<div id="hud">
+  <div id="hpBar"></div>
+  <div id="foodBar"></div>
+  <div id="grid"></div>
+  <div id="hudStats"></div>
+</div>
+<div id="chatOverlay"></div>
+
+<div id="timeline">
+  <button class="mcbtn" id="btnPlay">&#9654;</button>
+  <div id="tlNow">0.0s</div>
+  <div id="timeWrap">
+    <div id="scrub"><div id="scrubFill"></div><div id="scrubDot"></div><div id="scrubMarks"></div></div>
+    <div id="tlTip"></div>
+  </div>
+  <div id="timeTotal">-</div>
+  <div id="speedWrap">speed <input id="speedVal" value="1"></div>
+</div>
+<div class="toastMsg" id="toastMsg"></div>
+
+<div class="modalBg" id="modHelp">
+  <div class="modal">
+    <h2>&#9881; CONTROLS</h2>
+    <div class="mbody">
+      <span class="kbd">LEFT DRAG</span> orbit camera &nbsp; <span class="kbd">WHEEL</span> zoom &nbsp; <span class="kbd">MIDDLE DRAG</span> pan<br>
+      <span class="kbd">DOUBLE CLICK</span> a player &rarr; camera follows them<br>
+      <span class="kbd">SPACE</span> play / pause &nbsp; <span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> seek &plusmn;5s &nbsp; <span class="kbd">SHIFT</span>+arrows &plusmn;30s<br>
+      <span class="kbd">T</span> trails &nbsp; <span class="kbd">H</span> HUD &nbsp; <span class="kbd">F9</span> debug &nbsp; <span class="kbd">ESC</span> unlock camera<br>
+      <b>Speed input</b> accepts 0.1 &ndash; 8x<br><br>
+      Load a replay with the token printed by <i>/kryonac fullplay save</i>,<br>
+      or open this page with <b>#your-token</b> appended to the URL.
+    </div>
+    <div class="mfoot"><button class="mcbtn" data-close>CLOSE</button></div>
+  </div>
+</div>
+
+<div class="modalBg" id="modTok">
+  <div class="modal">
+    <h2>&#128196; AVAILABLE REPLAYS</h2>
+    <div class="mbody" id="tokList">Loading...</div>
+    <div class="mfoot"><button class="mcbtn" data-close>CLOSE</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+"use strict";
+if(typeof THREE==="undefined"){
+  document.body.innerHTML='<div style="color:#fff;font-family:sans-serif;padding:40px;text-align:center">'+
+    '<h1 style="color:#ffd94a">Three.js failed to load</h1>'+
+    '<p>Check your internet connection or try a different browser.</p>'+
+    '<p style="color:#888;font-size:12px">Required: three.js r128 + OrbitControls</p></div>';
+  return;
+}
+var $=function(s){return document.querySelector(s);};
+var clamp=function(v,a,b){return v<a?a:(v>b?b:v);};
+var lerp=function(a,b,t){return a+(b-a)*t;};
+var max=function(a,b){return a>b?a:b;};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});};
+var num=function(v){return(typeof v==="number"&&isFinite(v))?v:0;};
+var fmtT=function(sec){sec=Math.max(0,Math.floor(sec));var m=Math.floor(sec/60),s=sec%60;return(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);};
+var fmtSec=function(sec){return sec.toFixed(1)+"s";};
+
+var loadFill=$("#loadFill"),loadText=$("#loadText"),loadHint=$("#loadHint");
+function boot(p,t){loadFill.style.width=Math.floor(clamp(p,0,100))+"%";loadText.textContent=t||"";}
+function hideLoading(){setTimeout(function(){$("#loading").style.display="none";},300);}
+function showLoading(){$("#loading").style.display="flex";}
+function toast(msg,err){
+  var d=document.createElement("div");d.className="toast"+(err?" err":"");
+  d.textContent=msg;$("#toastMsg").appendChild(d);
+  setTimeout(function(){d.style.opacity="0";d.style.transition="opacity .3s";},2600);
+  setTimeout(function(){d.remove();},3000);
+}
+
+var LEGACY={
+  1:["#8d8d8d","Stone"],2:["#7db44a","Grass Block"],3:["#a47449","Dirt"],
+  4:["#7f7f7f","Cobblestone"],5:["#b5915e","Oak Planks"],6:["#6b4d28","Oak Sapling"],
+  7:["#333333","Bedrock"],8:["#3f76e4","Water"],9:["#3f76e4","Water"],
+  10:["#d94747","Lava"],11:["#d94747","Lava"],
+  12:["#e3d79a","Sand"],13:["#9a9a9a","Gravel"],14:["#c9a01e","Gold Ore"],
+  15:["#bfa58a","Iron Ore"],16:["#3a3a3a","Coal Ore"],17:["#6b4d28","Oak Log"],
+  18:["#3b7a2e","Oak Leaves"],19:["#6b8c42","Slime Block"],20:["#d8eff9","Glass"],
+  21:["#3a6fa0","Lapis Ore"],22:["#3a5fa0","Lapis Block"],
+  23:["#8a6a3a","Dispenser"],24:["#d8c78a","Sandstone"],25:["#8c6a4e","Note Block"],
+  26:["#b5915e","Bed"],
+  27:["#e3d79a","Powered Rail"],28:["#bfa58a","Detector Rail"],
+  29:["#6d5238","Sticky Piston"],30:["#6b8c42","Cobweb"],
+  31:["#5da03c","Tall Grass"],32:["#6b8c42","Dead Bush"],
+  33:["#8a744e","Piston"],34:["#8a744e","Piston Head"],
+  35:["#e8e8e8","Wool"],36:["#d94747","Block Jockey"],
+  37:["#e8d83a","Dandelion"],38:["#e83a3a","Poppy"],
+  39:["#6b8c42","Brown Mushroom"],40:["#e83a3a","Red Mushroom"],
+  41:["#ffd95e","Gold Block"],42:["#d8d8d8","Iron Block"],
+  43:["#8d8d8d","Double Slab"],44:["#8c8c6a","Slab"],
+  45:["#b05a4a","Bricks"],46:["#d94747","TNT"],47:["#8a744e","Bookshelf"],
+  48:["#5d6b4c","Mossy Cobblestone"],49:["#281a32","Obsidian"],
+  50:["#ff6633","Torch"],51:["#e83a3a","Fire"],52:["#333333","Monster Spawner"],
+  53:["#b5915e","Oak Stairs"],54:["#8a744e","Chest"],
+  55:["#c93a3a","Redstone Wire"],56:["#4a9e9e","Diamond Ore"],
+  57:["#4ae3cf","Diamond Block"],58:["#6b4d28","Crafting Table"],
+  59:["#6b8c42","Wheat"],60:["#a47449","Farmland"],
+  61:["#8a8a8a","Furnace"],62:["#8a8a8a","Burning Furnace"],
+  63:["#8a744e","Sign"],64:["#8a744e","Oak Door"],
+  65:["#7f7f7f","Ladder"],66:["#b5915e","Rail"],
+  67:["#7f7f7f","Cobblestone Stairs"],68:["#8a744e","Wall Sign"],
+  69:["#b05a4a","Lever"],70:["#7f7f7f","Stone Pressure Plate"],
+  71:["#d8d8d8","Iron Door"],72:["#8a744e","Wooden Pressure Plate"],
+  73:["#c98848","Redstone Ore"],74:["#c98848","Redstone Ore"],
+  75:["#c93a3a","Redstone Torch"],76:["#c93a3a","Redstone Torch"],
+  77:["#8d8d8d","Stone Button"],78:["#ecf4f7","Snow Layer"],
+  79:["#5586e0","Ice"],80:["#e2eef2","Snow Block"],
+  81:["#2d8a4e","Cactus"],82:["#a9b0b8","Clay"],
+  83:["#6b8c42","Sugar Cane"],84:["#b5915e","Jukebox"],
+  85:["#8a744e","Fence"],86:["#d96d1e","Pumpkin"],
+  87:["#5a2a0a","Netherrack"],88:["#6d5238","Soul Sand"],
+  89:["#d9a123","Glowstone"],90:["#6d28a0","Nether Portal"],
+  91:["#d96d1e","Jack o'Lantern"],92:["#e8e0c0","Cake"],
+  93:["#c93a3a","Unpowered Repeater"],94:["#c93a3a","Powered Repeater"],
+  95:["#e8e8e8","Stained Glass"],
+  96:["#8a6a3a","Trapdoor"],97:["#8d8d8d","Infested Stone"],
+  98:["#7d7d7d","Stone Bricks"],99:["#8a744e","Brown Mushroom Block"],
+  100:["#e83a3a","Red Mushroom Block"],101:["#8c8c6a","Iron Bars"],
+  102:["#d8eff9","Glass Pane"],103:["#d96d1e","Melon"],
+  104:["#6b4d28","Pumpkin Stem"],105:["#6b8c42","Melon Stem"],
+  106:["#6b8c42","Vine"],107:["#8a744e","Fence Gate"],
+  108:["#b05a4a","Brick Stairs"],109:["#7d7d7d","Stone Brick Stairs"],
+  110:["#6d5981","Mycelium"],111:["#6b8c42","Lily Pad"],
+  112:["#4a1f1a","Nether Brick"],113:["#4a1f1a","Nether Brick Fence"],
+  114:["#4a1f1a","Nether Brick Stairs"],115:["#6d2828","Nether Wart"],
+  116:["#d4c190","Enchanting Table"],117:["#8c8c6a","Brewing Stand"],
+  118:["#5a7a9a","Cauldron"],119:["#281a32","End Portal"],
+  120:["#281a32","End Portal Frame"],121:["#d8cf9c","End Stone"],
+  122:["#1a1a2e","Dragon Egg"],123:["#d9a123","Redstone Lamp"],
+  124:["#d9a123","Redstone Lamp"],125:["#8a6a3a","Double Wooden Slab"],
+  126:["#8a6a3a","Wooden Slab"],127:["#5a2a0a","Cocoa"],
+  128:["#d8c78a","Sandstone Stairs"],129:["#2f4f3a","Emerald Ore"],
+  130:["#281a32","Ender Chest"],131:["#6b8c42","Tripwire Hook"],
+  132:["#6b8c42","Tripwire"],133:["#45d96c","Emerald Block"],
+  134:["#6f5a3d","Spruce Stairs"],135:["#b5915e","Birch Stairs"],
+  136:["#b5915e","Jungle Stairs"],137:["#333333","Command Block"],
+  138:["#4ae3cf","Beacon"],139:["#7f7f7f","Cobblestone Wall"],
+  140:["#b05a4a","Flower Pot"],141:["#b5915e","Carrots"],
+  142:["#a47449","Potatoes"],143:["#8a744e","Wooden Button"],
+  144:["#8d8d8d","Mob Head"],145:["#8d8d8d","Anvil"],
+  146:["#8a744e","Trapped Chest"],147:["#ffd95e","Light Weighted Plate"],
+  148:["#d8d8d8","Heavy Weighted Plate"],149:["#c93a3a","Unpowered Comparator"],
+  150:["#c93a3a","Powered Comparator"],151:["#6b8c42","Daylight Detector"],
+  152:["#c93a3a","Redstone Block"],153:["#c98848","Nether Quartz Ore"],
+  154:["#8a8a8a","Hopper"],155:["#ececec","Block of Quartz"],
+  156:["#ececec","Quartz Stairs"],157:["#c93a3a","Activator Rail"],
+  158:["#8a8a8a","Dropper"],159:["#d9d9d9","Stained Clay"],
+  160:["#d8eff9","Stained Glass Pane"],161:["#7a9a3a","Acacia Leaves"],
+  162:["#a97441","Acacia Log"],163:["#b5915e","Acacia Stairs"],
+  164:["#b5915e","Acacia Fence"],165:["#6b8c42","Slime Block"],
+  166:["#ff3333","Barrier"],167:["#8c8c6a","Iron Trapdoor"],
+  168:["#3a6fa0","Prismarine"],169:["#ececec","Sea Lantern"],
+  170:["#b5915e","Hay Bale"],171:["#e8e8e8","Carpet"],
+  172:["#8a5a3a","Hardened Clay"],173:["#87b7e0","Block of Coal"],
+  174:["#a1d4f4","Packed Ice"],175:["#3b7a2e","Double Plant"],
+  176:["#6b4d28","Standing Banner"],177:["#6b4d28","Wall Banner"],
+  178:["#d8d8d8","Inverted Daylight Sensor"],
+  179:["#c77f3e","Red Sandstone"],180:["#c77f3e","Red Sandstone Stairs"],
+  181:["#c77f3e","Red Sandstone Slab"],182:["#b05a4a","Spruce Fence Gate"],
+  183:["#b5915e","Spruce Fence Gate"],184:["#b5915e","Birch Fence Gate"],
+  185:["#b5915e","Birch Fence Gate"],186:["#b5915e","Jungle Fence Gate"],
+  187:["#b5915e","Jungle Fence Gate"],188:["#b5915e","Dark Oak Fence Gate"],
+  189:["#b5915e","Acacia Fence Gate"],190:["#b5915e","Dark Oak Fence"],
+  191:["#b5915e","Birch Fence"],192:["#b5915e","Jungle Fence"],
+  193:["#b5915e","Dark Oak Door"],194:["#b5915e","Acacia Door"],
+  195:["#b5915e","Birch Door"],196:["#b5915e","Jungle Door"],
+  197:["#b5915e","Acacia Fence"],198:["#b5915e","Spruce Door"],
+  199:["#b5915e","Spruce Fence"],200:["#c77f3e","Purpur Block"],
+  201:["#ececec","Purpur Pillar"],202:["#ececec","Purpur Stairs"],
+  203:["#ececec","Purpur Double Slab"],204:["#ececec","Purpur Slab"],
+  205:["#ececec","End Stone Bricks"],
+  206:["#d8cf9c","Beetroot"],207:["#5a7a9a","Grass Path"],
+  208:["#6d5981","End Gateway"],209:["#281a32","Repeating Command Block"],
+  210:["#281a32","Chain Command Block"],211:["#8d8d8d","Frosted Ice"],
+  212:["#a1d4f4","Magma Block"],213:["#b05a4a","Nether Wart Block"],
+  214:["#e3d79a","Red Nether Brick"],215:["#4a9e9e","Block of Emerald"],
+  216:["#d8cf9c","End Stone Bricks"],217:["#8d8d8d","Mossy Stone Bricks"],
+  218:["#6d5981","End Rod"],219:["#d9d9d9","Purpur End Gateway"],
+  220:["#d8c78a","Smooth Sandstone"],221:["#d8c78a","Smooth Red Sandstone"],
+  222:["#d8c78a","Smooth Sandstone Slab"],223:["#c77f3e","Smooth Red Sandstone Slab"],
+  224:["#d8c78a","Spruce Wood"],225:["#d8c78a","Birch Wood"],
+  226:["#d8c78a","Jungle Wood"],227:["#d8c78a","Acacia Wood"],
+  228:["#d8c78a","Dark Oak Wood"],229:["#d8c78a","Stripped Oak Log"],
+  230:["#d8c78a","Stripped Spruce Log"],231:["#d8c78a","Stripped Birch Log"],
+  232:["#d8c78a","Stripped Jungle Log"],233:["#d8c78a","Stripped Acacia Log"],
+  234:["#d8c78a","Stripped Dark Oak Log"],
+  235:["#b5915e","Stripped Oak Wood"],236:["#b5915e","Stripped Spruce Wood"],
+  237:["#b5915e","Stripped Birch Wood"],238:["#b5915e","Stripped Jungle Wood"],
+  239:["#b5915e","Stripped Acacia Wood"],240:["#b5915e","Stripped Dark Oak Wood"],
+  241:["#3a6fa0","Lapis Block"],242:["#4ae3cf","Block of Diorite"],
+  243:["#8d8d8d","Block of Andesite"],244:["#d8c78a","Granite"],
+  245:["#8d8d8d","Polished Granite"],246:["#d8d8d8","Polished Diorite"],
+  247:["#8d8d8d","Polished Andesite"],248:["#d8c78a","Stone Slab"],
+  249:["#8d8d8d","Smooth Stone"],250:["#ececec","Block of Slime"],
+  251:["#d8eff9","Shulker Box"],252:["#b05a4a","Terracotta"],
+  253:["#d8c78a","Coal Block"],254:["#e8e8e8","Packed Ice"],
+  255:["#a1d4f4","Packed Ice"]
+};
+(function(){for(var i=1;i<256;i++){if(!LEGACY[i])LEGACY[i]=["#7d7d7d","Block "+i];}})();
+var MATERIAL_COLORS={};
+(function(){
+  var S="#8d8d8d",GR="#7db44a",DT="#a47449",CB="#7f7f7f",OP="#b5915e",BD="#333333",
+  WA="#3f76e4",LV="#d94747",SN="#e3d79a",SV="#9a9a9a",GO="#c9a01e",IO="#bfa58a",
+  CO="#3a3a3a",OL="#6b4d28",LF="#3b7a2e",GL="#d8eff9",SB="#d8c78a",NB="#8c6a4e",
+  BK="#281a32",DB="#4ae3cf",CR="#b05a4a",TN="#d94747",FT="#8a744e",MC="#5d6b4c",
+  FE="#ff6633",DI="#4a9e9e",CT="#6b4d28",FN="#8a8a8a",SB2="#d96d1e",NR="#5a2a0a",
+  SS="#6d5238",GW="#d9a123",NP="#6d28a0",NB2="#4a1f1a",ET="#d4c190",ES="#d8cf9c",
+  EM="#45d96c",SP="#6f5a3d",QP="#ececec",RQ="#c93a3a",HP="#8a8a8a",
+  AQ="#b54ad9",CC="#c98848",OC="#3a8a6a",WC="#3a7a5a",EC="#c99050",
+  AM="#7a3ab5",BF="#8d8d8d",BL="#5a5a5a",MT="#6b6b6b",PT="#d9d9d9",
+  SC="#1a3a3a",CB2="#b5d44a",CK="#c47a7a",MG="#b5915e",BM="#b5915e",
+  DP="#2d5a5a",PB="#3a6fa0",WB="#2d6c6c",CR2="#6c2d2d";
+  var map={
+    "STONE":S,"GRANITE":"#9a6c50","POLISHED_GRANITE":"#9a6c50","DIORITE":"#bfbfbf",
+    "POLISHED_DIORITE":"#bfbfbf","ANDESITE":S,"POLISHED_ANDESITE":S,
+    "GRASS_BLOCK":GR,"DIRT":DT,"COARSE_DIRT":"#6b5131","PODZOL":"#6b5131",
+    "COBBLESTONE":CB,"OAK_PLANKS":OP,"SPRUCE_PLANKS":SP,"BIRCH_PLANKS":"#c7b47a",
+    "JUNGLE_PLANKS":"#9a7548","ACACIA_PLANKS":"#ad5e24","DARK_OAK_PLANKS":"#3e2912",
+    "CRIMSON_PLANKS":CR2,"WARPED_PLANKS":WB,"OAK_SAPLING":OL,"SPRUCE_SAPLING":OL,
+    "BIRCH_SAPLING":OL,"JUNGLE_SAPLING":OL,"ACACIA_SAPLING":OL,"DARK_OAK_SAPLING":OL,
+    "BEDROCK":BD,"WATER":WA,"LAVA":LV,"SAND":SN,"RED_SAND":"#b5541a","GRAVEL":SV,
+    "GOLD_ORE":GO,"IRON_ORE":IO,"COAL_ORE":CO,"OAK_LOG":OL,"SPRUCE_LOG":"#3e2912",
+    "BIRCH_LOG":"#c7b47a","JUNGLE_LOG":"#543a1e","ACACIA_LOG":"#a97441",
+    "DARK_OAK_LOG":"#3e2912","OAK_LEAVES":LF,"SPRUCE_LEAVES":"#2d5a1e",
+    "BIRCH_LEAVES":"#5a8c3a","JUNGLE_LEAVES":"#1a6b1a","DARK_OAK_LEAVES":"#1a4a0a",
+    "SPONGE":"#c9c95a","WET_SPONGE":"#8a8a3a","GLASS":GL,"LAPIS_ORE":"#3a6fa0",
+    "LAPIS_BLOCK":"#3a5fa0","DISPENSER":"#8a6a3a","SANDSTONE":SB,"NOTE_BLOCK":NB,
+    "POWERED_RAIL":SN,"DETECTOR_RAIL":IO,"STICKY_PISTON":"#6d5238","COBWEB":"#e8e8e8",
+    "TALL_GRASS":"#5da03c","DEAD_BUSH":OL,"PISTON":FT,"PISTON_HEAD":FT,
+    "DANDELION":"#e8d83a","POPPY":"#e83a3a","BLUE_ORCHID":"#3a6bb5","ALLIUM":"#b53ab5",
+    "AZURE_BLUET":"#e8e8e8","RED_TULIP":"#b53a3a","OXEYE_DAISY":"#e8e8e8",
+    "CORNFLOWER":"#3a6bb5","LILY_OF_THE_VALLEY":"#e8e8e8","WITHER_ROSE":"#3a3a3a",
+    "BROWN_MUSHROOM":OL,"RED_MUSHROOM":"#e83a3a","GOLD_BLOCK":"#ffd95e",
+    "IRON_BLOCK":"#d8d8d8","BRICKS":CR,"TNT":TN,"BOOKSHELF":FT,"MOSSY_COBBLESTONE":MC,
+    "OBSIDIAN":BK,"TORCH":FE,"FIRE":"#e83a3a","MONSTER_SPAWNER":BD,"OAK_STAIRS":OP,
+    "CHEST":FT,"REDSTONE_WIRE":RQ,"DIAMOND_ORE":DI,"DIAMOND_BLOCK":DB,
+    "CRAFTING_TABLE":CT,"WHEAT":OL,"FARMLAND":DT,"FURNACE":FN,"OAK_DOOR":FT,
+    "LADDER":CB,"COBBLESTONE_STAIRS":CB,"LEVER":CR,"STONE_PRESSURE_PLATE":S,
+    "IRON_DOOR":"#d8d8d8","WOODEN_PRESSURE_PLATE":FT,"REDSTONE_ORE":"#c98848",
+    "REDSTONE_TORCH":RQ,"STONE_BUTTON":S,"SNOW_LAYER":"#ecf4f7","ICE":"#5586e0",
+    "SNOW_BLOCK":"#e2eef2","CACTUS":"#2d8a4e","CLAY":"#a9b0b8","SUGAR_CANE":OL,
+    "JUKEBOX":OP,"OAK_FENCE":FT,"PUMPKIN":SB2,"NETHERRACK":NR,"SOUL_SAND":SS,
+    "GLOWSTONE":GW,"NETHER_PORTAL":NP,"JACK_O_LANTERN":SB2,"CAKE":"#e8e0c0",
+    "UNPOWERED_REPEATER":RQ,"POWERED_REPEATER":RQ,"TRAPDOOR":"#8a6a3a",
+    "INFESTED_STONE":S,"STONE_BRICKS":"#7d7d7d","MOSSY_STONE_BRICKS":MC,
+    "CRACKED_STONE_BRICKS":"#7d7d7d","CHISELED_STONE_BRICKS":"#7d7d7d",
+    "IRON_BARS":"#8c8c6a","GLASS_PANE":GL,"MELON":SB2,"VINE":OL,
+    "OAK_FENCE_GATE":FT,"BRICK_STAIRS":CR,"STONE_BRICK_STAIRS":"#7d7d7d",
+    "MYCELIUM":"#6d5981","LILY_PAD":LF,"NETHER_BRICK":NB2,"NETHER_BRICK_FENCE":NB2,
+    "NETHER_BRICK_STAIRS":NB2,"NETHER_WART":"#6d2828","ENCHANTING_TABLE":ET,
+    "BREWING_STAND":"#8c8c6a","END_PORTAL":BK,"END_PORTAL_FRAME":BK,
+    "END_STONE":ES,"DRAGON_EGG":"#1a1a2e","REDSTONE_LAMP":GW,
+    "WOODEN_SLAB":"#8a6a3a","SANDSTONE_STAIRS":SB,"EMERALD_ORE":"#2f4f3a",
+    "ENDER_CHEST":BK,"EMERALD_BLOCK":EM,"SPRUCE_STAIRS":SP,"BIRCH_STAIRS":"#c7b47a",
+    "JUNGLE_STAIRS":"#9a7548","COMMAND_BLOCK":BD,"BEACON":DB,"COBBLESTONE_WALL":CB,
+    "REDSTONE_BLOCK":RQ,"NETHER_QUARTZ_ORE":"#c98848","HOPPER":FN,
+    "QUARTZ_BLOCK":QP,"QUARTZ_STAIRS":QP,"ACTIVATOR_RAIL":RQ,"DROPPER":FN,
+    "STAINED_CLAY":PT,"BARRIER":"#ff3333","IRON_TRAPDOOR":"#8c8c6a",
+    "PRISMARINE":PB,"SEA_LANTERN":QP,"HAY_BALE":OP,"HARDENED_CLAY":"#8a5a3a",
+    "PACKED_ICE":"#87b7e0","RED_SANDSTONE":"#c77f3e","RED_SANDSTONE_STAIRS":"#c77f3e",
+    "RED_SANDSTONE_SLAB":"#c77f3e",
+    "PURPUR_BLOCK":AQ,"PURPUR_PILLAR":AQ,"PURPUR_STAIRS":AQ,"PURPUR_SLAB":AQ,
+    "SMOOTH_STONE":"#d8d8d8","SMOOTH_SANDSTONE":SB,"SMOOTH_RED_SANDSTONE":"#c77f3e",
+    "MAGMA_BLOCK":"#a14a1a","NETHER_WART_BLOCK":"#b53a3a","RED_NETHER_BRICK":"#e3d79a",
+    "BLOCK_OF_EMERALD":EM,"END_STONE_BRICKS":ES,"GRASS_PATH":OL,
+    "REPEATING_COMMAND_BLOCK":BK,"CHAIN_COMMAND_BLOCK":BK,"FROSTED_ICE":"#a1d4f4",
+    "CRIMSON_NYLIUM":CR2,"WARPED_NYLIUM":WB,"CRIMSON_STEM":CR2,"WARPED_STEM":WB,
+    "CRIMSON_HYPHAE":"#4a1a1a","WARPED_HYPHAE":"#1a4a4a",
+    "CRIMSON_FUNGUS":CR2,"WARPED_FUNGUS":WB,"CRIMSON_ROOTS":CR2,"WARPED_ROOTS":WB,
+    "SHROOMLIGHT":GW,"NETHER_SPROUTS":OL,"SOUL_SOIL":SS,"BASALT":"#3a3a3a",
+    "POLISHED_BASALT":"#3a3a3a","SMOOTH_BASALT":S,"NETHER_GOLD_ORE":GO,
+    "NETHERITE_BLOCK":"#3a3a3a","CRYING_OBSIDIAN":"#281a50",
+    "BLACKSTONE":"#2a2020","POLISHED_BLACKSTONE":"#2a2020",
+    "POLISHED_BLACKSTONE_BRICKS":"#2a2020","GILDED_BLACKSTONE":GO,
+    "BONE_BLOCK":"#e8e0c0","SOUL_CAMPFIRE":"#5a2a0a","CHAIN":"#8c8c6a",
+    "SOUL_LANTERN":"#5a7a9a","LANTERN":GW,"LODESTONE":S,"RESPAWN_ANCHOR":NP,
+    "LOOM":"#b5915e","SMITHING_TABLE":FT,"BARREL":OP,"SMOKER":FN,
+    "BLAST_FURNACE":FN,"CARTOGRAPHY_TABLE":FT,"FLETCHING_TABLE":FT,
+    "STONECUTTER":S,"BELL":"#ffd95e","CAVE_VINES":LF,"GLOW_BERRIES":GW,
+    "MUD":"#3a2a1a","MUD_BRICKS":"#8a5a3a","PACKED_MUD":"#8a5a3a",
+    "SCULK_SENSOR":SC,"SCULK":SC,"SCULK_VEIN":SC,"SCULK_CATALYST":SC,
+    "SCULK_SHRIEKER":SC,"DRIPSTONE_BLOCK":S,"POINTED_DRIPSTONE":S,
+    "MOSS_BLOCK":LF,"MOSS_CARPET":LF,"AZALEA":LF,"FLOWERING_AZALEA":LF,
+    "AZALEA_LEAVES":LF,"FLOWERING_AZALEA_LEAVES":LF,"ROOTED_DIRT":DT,
+    "HANGING_ROOTS":OL,"SPORE_BLOSSOM":"#e89ab0","GLOW_LICHEN":LF,
+    "SMALL_DRIPLEAF":LF,"BIG_DRIPLEAF":LF,"DRIPLEAF_STEM":LF,
+    "AMETHYST_BLOCK":AM,"SMALL_AMETHYST_BUD":AM,"MEDIUM_AMETHYST_BUD":AM,
+    "LARGE_AMETHYST_BUD":AM,"AMETHYST_CLUSTER":AM,"BUDDING_AMETHYST":AM,
+    "TUFF":MT,"CALCITE":PT,
+    "COPPER_BLOCK":CC,"COPPER_ORE":"#c98848",
+    "OXIDIZED_COPPER":OC,"WEATHERED_COPPER":WC,"EXPOSED_COPPER":EC,
+    "CUT_COPPER":CC,"OXIDIZED_CUT_COPPER":OC,"WEATHERED_CUT_COPPER":WC,
+    "EXPOSED_CUT_COPPER":EC,
+    "BAMBOO_BLOCK":CB2,"BAMBOO_PLANKS":CB2,"BAMBOO_MOSAIC":CB2,
+    "CHERRY_LOG":CK,"CHERRY_PLANKS":CK,"CHERRY_LEAVES":"#e89ab0",
+    "CHERRY_SAPLING":"#e89ab0","PINK_PETALS":"#e89ab0",
+    "WHITE_CONCRETE":"#d9d9d9","ORANGE_CONCRETE":"#d96d1e","MAGENTA_CONCRETE":"#b54ad9",
+    "LIGHT_BLUE_CONCRETE":"#6689d9","YELLOW_CONCRETE":"#e8d83a","LIME_CONCRETE":"#6bc94a",
+    "PINK_CONCRETE":"#e89ab0","GRAY_CONCRETE":"#6b6b6b","LIGHT_GRAY_CONCRETE":"#a8a8a8",
+    "CYAN_CONCRETE":"#4a8a8a","PURPLE_CONCRETE":"#7a3ab5","BLUE_CONCRETE":"#3a4ab5",
+    "BROWN_CONCRETE":"#6b4d28","GREEN_CONCRETE":"#3a6b3a","RED_CONCRETE":"#b53a3a",
+    "BLACK_CONCRETE":"#1a1a1a",
+    "WHITE_TERRACOTTA":"#d1b1a1","ORANGE_TERRACOTTA":"#c0733a","MAGENTA_TERRACOTTA":"#a55d8a",
+    "LIGHT_BLUE_TERRACOTTA":"#6d8ca8","YELLOW_TERRACOTTA":"#bda23a","LIME_TERRACOTTA":"#6e9e48",
+    "PINK_TERRACOTTA":"#c17e7e","GRAY_TERRACOTTA":"#535353","LIGHT_GRAY_TERRACOTTA":"#9a9a9a",
+    "CYAN_TERRACOTTA":"#55727a","PURPLE_TERRACOTTA":"#764d8a","BLUE_TERRACOTTA":"#4e5a8a",
+    "BROWN_TERRACOTTA":"#60422e","GREEN_TERRACOTTA":"#4a6e3a","RED_TERRACOTTA":"#8e3a2e",
+    "BLACK_TERRACOTTA":"#262626",
+    "WHITE_WOOL":"#e8e8e8","ORANGE_WOOL":"#d96d1e","MAGENTA_WOOL":"#b54ad9",
+    "LIGHT_BLUE_WOOL":"#6689d9","YELLOW_WOOL":"#e8d83a","LIME_WOOL":"#6bc94a",
+    "PINK_WOOL":"#e89ab0","GRAY_WOOL":"#6b6b6b","LIGHT_GRAY_WOOL":"#a8a8a8",
+    "CYAN_WOOL":"#4a8a8a","PURPLE_WOOL":"#7a3ab5","BLUE_WOOL":"#3a4ab5",
+    "BROWN_WOOL":"#6b4d28","GREEN_WOOL":"#3a6b3a","RED_WOOL":"#b53a3a","BLACK_WOOL":"#1a1a1a",
+    "WHITE_CARPET":"#e8e8e8","ORANGE_CARPET":"#d96d1e","MAGENTA_CARPET":"#b54ad9",
+    "LIGHT_BLUE_CARPET":"#6689d9","YELLOW_CARPET":"#e8d83a","LIME_CARPET":"#6bc94a",
+    "PINK_CARPET":"#e89ab0","GRAY_CARPET":"#6b6b6b","LIGHT_GRAY_CARPET":"#a8a8a8",
+    "CYAN_CARPET":"#4a8a8a","PURPLE_CARPET":"#7a3ab5","BLUE_CARPET":"#3a4ab5",
+    "BROWN_CARPET":"#6b4d28","GREEN_CARPET":"#3a6b3a","RED_CARPET":"#b53a3a","BLACK_CARPET":"#1a1a1a",
+    "WHITE_SHULKER_BOX":"#d9d9d9","ORANGE_SHULKER_BOX":"#d96d1e","MAGENTA_SHULKER_BOX":"#b54ad9",
+    "LIGHT_BLUE_SHULKER_BOX":"#6689d9","YELLOW_SHULKER_BOX":"#e8d83a","LIME_SHULKER_BOX":"#6bc94a",
+    "PINK_SHULKER_BOX":"#e89ab0","GRAY_SHULKER_BOX":"#6b6b6b","LIGHT_GRAY_SHULKER_BOX":"#a8a8a8",
+    "CYAN_SHULKER_BOX":"#4a8a8a","PURPLE_SHULKER_BOX":"#7a3ab5","BLUE_SHULKER_BOX":"#3a4ab5",
+    "BROWN_SHULKER_BOX":"#6b4d28","GREEN_SHULKER_BOX":"#3a6b3a","RED_SHULKER_BOX":"#b53a3a",
+    "BLACK_SHULKER_BOX":"#1a1a1a","SHULKER_BOX":AQ,
+    "DEEPSLATE":BL,"COBBLED_DEEPSLATE":BL,"POLISHED_DEEPSLATE":BL,
+    "DEEPSLATE_TILES":BL,"DEEPSLATE_BRICKS":BL,"CHISELED_DEEPSLATE":BL,
+    "DEEPSLATE_COAL_ORE":CO,"DEEPSLATE_IRON_ORE":IO,"DEEPSLATE_COPPER_ORE":"#c98848",
+    "DEEPSLATE_GOLD_ORE":GO,"DEEPSLATE_REDSTONE_ORE":"#c98848",
+    "DEEPSLATE_EMERALD_ORE":"#2f4f3a","DEEPSLATE_LAPIS_ORE":"#3a6fa0",
+    "DEEPSLATE_DIAMOND_ORE":DI,
+    "CRAFTER":"#8a8a8a","TRIAL_SPAWNER":"#7d7d7d","VAULT":"#7d7d7d",
+    "HEAVY_CORE":S,"MACE":S,"WIND_CHARGE":"#6689d9",
+    "SUSPICIOUS_GRAVEL":SV,"SUSPICIOUS_SAND":SN,
+    "TUFF_SLAB":MT,"TUFF_STAIRS":MT,"TUFF_WALL":MT,
+    "POLISHED_TUFF":MT,"CHISELED_TUFF":MT,"TUFF_BRICKS":MT,
+    "TUFF_BRICK_SLAB":MT,"TUFF_BRICK_STAIRS":MT,"TUFF_BRICK_WALL":MT,
+    "POLISHED_TUFF_SLAB":MT,"POLISHED_TUFF_STAIRS":MT,"POLISHED_TUFF_WALL":MT
+  };
+  for(var k in map){MATERIAL_COLORS[k]=parseInt(map[k].slice(1),16);}
+})();
+function blockInfo(id){
+  if(id<=0)return{name:"Air",color:0x000000,air:true};
+  if(id<256)return{name:LEGACY[id][1],color:parseInt(LEGACY[id][0].slice(1),16)};
+  if(st&&st.materialNames&&st.materialNames[id]){
+    var name=st.materialNames[id];
+    var pretty=name.replace(/_/g," ");
+    if(MATERIAL_COLORS[name])return{name:pretty,color:MATERIAL_COLORS[name]};
+    var first=name.split("_")[0];
+    if(MATERIAL_COLORS[first])return{name:pretty,color:MATERIAL_COLORS[first]};
+    return{name:pretty,color:0x9b6bd4};
+  }
+  return{name:"Block "+id,color:0x9b6bd4};
+}
+function itemFor(name){
+  if(!name)return{g:"?",f:"#999",l:"Nothing"};
+  var k=String(name).toUpperCase();
+  var M={
+    "DIAMOND_SWORD":["\u2694","#6ae3cf","Diamond Sword"],"IRON_SWORD":["\u2694","#cfcfcf","Iron Sword"],
+    "GOLDEN_SWORD":["\u2694","#ffd95e","Golden Sword"],"WOODEN_SWORD":["\u2694","#b8915f","Wooden Sword"],
+    "NETHERITE_SWORD":["\u2694","#9b6bd4","Netherite Sword"],"BOW":["\u2190","#b8915f","Bow"],
+    "ARROW":["\u2192","#c8c8c8","Arrow"],"DIAMOND_PICKAXE":["\u26cf","#6ae3cf","Diamond Pickaxe"],
+    "IRON_PICKAXE":["\u26cf","#d8d8d8","Iron Pickaxe"],"GOLDEN_PICKAXE":["\u26cf","#ffe59d","Golden Pickaxe"],
+    "STONE_PICKAXE":["\u26cf","#8a8a8a","Stone Pickaxe"],"DIAMOND_AXE":["\u2694","#6ae3cf","Diamond Axe"],
+    "IRON_AXE":["\u2694","#d8d8d8","Iron Axe"],"GOLDEN_AXE":["\u2694","#ffe59d","Golden Axe"],
+    "SHEARS":["\u2702","#d8d8d8","Shears"],"TNT":["\u03a9","#e25151","TNT"],
+    "FLINT_AND_STEEL":["\u2726","#8a8a8a","Flint and Steel"],"FISHING_ROD":["\u2750","#b8915f","Fishing Rod"],
+    "SHIELD":["\u2691","#a54545","Shield"],"DIAMOND":["\u25c6","#6ae3cf","Diamond"],
+    "EMERALD":["\u25c6","#45d96c","Emerald"],"GOLD_INGOT":["\u25c6","#ffd95e","Gold Ingot"],
+    "IRON_INGOT":["\u25c6","#d8d8d8","Iron Ingot"],"STICK":["\u2016","#8a6a3a","Stick"],
+    "POTION":["\u263d","#d95ad9","Potion"],"BUCKET":["\u29d6","#8a8a8a","Bucket"],
+    "TRIDENT":["\u2694","#ff6be3","Trident"],"EGG":["\u2b55","#e8e0c0","Egg"],
+    "SNOWBALL":["\u25cb","#e8f4ff","Snowball"],"ENDER_PEARL":["\u25cf","#28ca9a","Ender Pearl"],
+    "COOKED_BEEF":["\u25c9","#d97a4a","Steak"],"BREAD":["\u25c9","#e0b060","Bread"],
+    "DIAMOND_CHESTPLATE":["\u2764","#6ae3cf","Diamond Chestplate"],"IRON_CHESTPLATE":["\u2764","#cfcfcf","Iron Chestplate"],
+    "GOLDEN_CHESTPLATE":["\u2764","#ffd95e","Golden Chestplate"],"NETHERITE_CHESTPLATE":["\u2764","#9b6bd4","Netherite Chestplate"],
+    "DIAMOND_HELMET":["\u26e9","#6ae3cf","Diamond Helmet"],"IRON_HELMET":["\u26e9","#cfcfcf","Iron Helmet"],
+    "DIAMOND_LEGGINGS":["\u2765","#6ae3cf","Diamond Leggings"],"DIAMOND_BOOTS":["\u2761","#6ae3cf","Diamond Boots"]
+  };
+  if(M[k])return{g:M[k][0],f:M[k][1],l:M[k][2]};
+  var first=String(name).split("_")[0]||"?";
+  return{g:first.charAt(0),f:"#bbbbbb",l:name};
+}
+var GMNAMES=["Survival","Creative","Adventure","Spectator"];
+var ARMOR_SLOTS=["Helmet","Chest","Legs","Boots"];
+
+var FPS=20;
+var st={loaded:false,frames:[],chunkMap:{},events:[],projectiles:[],chatList:[],
+        tick0:0,tick1:0,wName:"",playerName:"",playerUuid:"",trigger:"",t0ts:0,t1ts:0};
+var playerMeshes={};
+var orderIds=[];
+var hideMap={};
+var curTick=0,playing=true,speed=1,follow=null;
+var showTrail=true;
+var sceneObj=null,renderer=null,camera=null,controls=null;
+var gWorld=null,gPlayers=null,gProj=null;
+var lastFrame=-1,lastEvt=0,lastChatN=0,lastProj=0;
+var skinCache={};
+var sunL=null,skyMatY,starsMat=null,moonObj=null,sunObj=null;
+var lastFrameNow=0,fpsFrames=0;
+var physTime=0;
+var actProj={};
+var trailCfg={};
+var skyT=0;
+/* ============ SCENE ============ */
+function initThree(){
+  renderer=new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  $("#stage").appendChild(renderer.domElement);
+
+  sceneObj=new THREE.Scene();
+  sceneObj.fog=new THREE.Fog(0x9fd0f5,150,520);
+
+  camera=new THREE.PerspectiveCamera(70,window.innerWidth/window.innerHeight,0.1,1200);
+  camera.position.set(8,10,20);
+
+  controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=0.08;
+  controls.maxPolarAngle=Math.PI*0.85;
+
+  sceneObj.add(new THREE.HemisphereLight(0xe8f2ff,0x7a8f7a,0.85));
+  sceneObj.add(new THREE.AmbientLight(0xffffff,0.32));
+
+  skyMatY=new THREE.ShaderMaterial({
+    side:THREE.BackSide,depthWrite:false,fog:false,
+    uniforms:{t:{value:0.0}},
+    vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+    fragmentShader:"uniform float t;varying vec3 vP;void main(){float h=clamp(vP.y,-1.0,1.0)*0.5+0.5;vec3 day=mix(vec3(0.55,0.76,0.95),vec3(0.82,0.92,0.99),pow(h,0.6));vec3 night=mix(vec3(0.02,0.03,0.09),vec3(0.10,0.12,0.22),pow(h,0.6));vec3 c=mix(day,night,t);vec3 g=mix(vec3(0.42,0.60,0.75),c,t*0.5);gl_FragColor=vec4(g,1.0);}"
+  });
+  var skyMesh=new THREE.Mesh(new THREE.SphereGeometry(600,32,24),skyMatY);
+  skyMesh.frustumCulled=false;sceneObj.add(skyMesh);
+
+  starsMat=new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0});
+  var sp=new Float32Array(900*3);
+  for(var i=0;i<900;i++){
+    var a=Math.random()*Math.PI*2,b=Math.acos(Math.random()*2-1);
+    sp[i*3]=Math.sin(b)*Math.cos(a)*700;
+    sp[i*3+1]=Math.abs(Math.cos(b))*700;
+    sp[i*3+2]=Math.sin(b)*Math.sin(a)*700;
+  }
+  var sg=new THREE.BufferGeometry();sg.setAttribute("position",new THREE.BufferAttribute(sp,3));
+  var stars=new THREE.Points(sg,starsMat);stars.frustumCulled=false;sceneObj.add(stars);
+
+  sunObj=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:glowTexture("#fff3b0","#ffcc54"),transparent:true,fog:false
+  }));
+  sunObj.scale.set(90,90,1);sceneObj.add(sunObj);
+
+  moonObj=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:glowTexture("#e8edff","#9db4e8"),transparent:true,fog:false,opacity:0.8
+  }));
+  moonObj.scale.set(60,60,1);sceneObj.add(moonObj);
+
+  sunL=new THREE.DirectionalLight(0xfff3c4,1.15);
+  sunL.position.set(200,260,120);sceneObj.add(sunL);
+
+  gWorld=new THREE.Group();sceneObj.add(gWorld);
+  gPlayers=new THREE.Group();sceneObj.add(gPlayers);
+  gProj=new THREE.Group();sceneObj.add(gProj);
+
+  window.addEventListener("resize",function(){
+    camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  });
+  renderer.domElement.addEventListener("dblclick",pick3DPlayer);
+  window.addEventListener("keydown",onKey);
+  requestAnimationFrame(loop);
+}
+function glowTexture(c1,c2){
+  var c=document.createElement("canvas");c.width=c.height=256;
+  var x=c.getContext("2d");
+  var g=x.createRadialGradient(128,128,4,128,128,128);
+  g.addColorStop(0,c1);g.addColorStop(0.45,c2);g.addColorStop(1,"rgba(0,0,0,0)");
+  x.fillStyle=g;x.fillRect(0,0,256,256);
+  return new THREE.CanvasTexture(c);
+}
+
+/* ============ CHUNKS ============ */
+function decodeChunks(lst){
+  st.chunkMap={};
+  st.allChunks={};
+  var maxChunks=1500,maxY=256;
+  var totalNonAir=0,totalSkipped=0;
+  var targetWorld=st.wName||"";
+  var playerChunkSet={};
+  var PADDING=3;
+  if(st.frames&&st.frames.length){
+    for(var fi=0;fi<st.frames.length;fi++){
+      var fr=st.frames[fi];if(!fr||!fr.players)continue;
+      for(var uid in fr.players){
+        var pp=fr.players[uid];
+        var pcx=Math.floor(num(pp.x)/16);
+        var pcz=Math.floor(num(pp.z)/16);
+        for(var dx=-PADDING;dx<=PADDING;dx++){
+          for(var dz=-PADDING;dz<=PADDING;dz++){
+            playerChunkSet[(pcx+dx)+","+(pcz+dz)]=1;
+          }
+        }
+      }
+    }
+  }
+  var useProximity=Object.keys(playerChunkSet).length>0;
+  if(useProximity)console.log("[FullPlay] Proximity filter: "+Object.keys(playerChunkSet).length+" player-proximate chunks");
+  for(var i=0;i<lst.length;i++){
+    var c=lst[i];if(!c)continue;
+    if(c.cx==null||c.cz==null)continue;
+    var wn=c.wn||"";
+    var yoff=Math.floor(num(c.yOff)),yr=Math.floor(num(c.yRange))||256;
+    if(yr<1||yr>512)yr=256;
+    if(yr>maxY)yr=maxY;
+    var data=c.blocks,arr=new Int16Array(16*yr*16),j;
+    var chunkNonAir=0;
+    if(data&&data.length){
+      if(typeof data[0]==="number"){
+        for(j=0;j<data.length&&j<arr.length;j++){arr[j]=data[j]&0x7fff;if(arr[j])chunkNonAir++;}
+      }else{
+        for(j=0;j<data.length;j++){
+          var s=String(data[j]),p=s.split(":");
+          if(p.length===2){var ix=parseInt(p[0],10),id=parseInt(p[1],10)&0x7fff;
+            if(!isNaN(ix)&&!isNaN(id)&&ix>=0&&ix<arr.length){arr[ix]=id;chunkNonAir++;}}
+        }
+      }
+    }
+    totalNonAir+=chunkNonAir;
+    var chunkObj={cx:c.cx,cz:c.cz,yOff:yoff,yr:yr,data:arr,wn:wn};
+    if(!st.allChunks[wn])st.allChunks[wn]={};
+    st.allChunks[wn][c.cx+","+c.cz]=chunkObj;
+    var belongsToTarget=true;
+    if(useProximity){
+      belongsToTarget=!!playerChunkSet[c.cx+","+c.cz];
+    }else if(wn&&targetWorld){
+      belongsToTarget=(wn===targetWorld);
+    }
+    if(belongsToTarget){
+      if(Object.keys(st.chunkMap).length<maxChunks)
+        st.chunkMap[c.cx+","+c.cz]=chunkObj;
+    }else{
+      totalSkipped++;
+    }
+  }
+  var decoded=Object.keys(st.chunkMap).length;
+  var worlds=Object.keys(st.allChunks);
+  console.log("[FullPlay] Decoded "+decoded+"/"+lst.length+" chunks ("+totalNonAir+" blocks, "+totalSkipped+" skipped)");
+  if(decoded>0&&lst[0]){
+    var sample=lst[0];
+    console.log("[FullPlay] Sample chunk: cx="+sample.cx+" cz="+sample.cz+" wn="+sample.wn);
+  }
+  if(decoded===0&&lst.length>0){
+    console.warn("[FullPlay] No chunks decoded!");
+  }
+}
+function ck(x,z){return st.chunkMap[x+","+z];}
+function wb(x,y,z){
+  var c=ck(x>>4,z>>4);if(!c)return 0;
+  var yl=y-c.yOff;if(yl<0||yl>=c.yr)return 0;
+  return c.data[((x&15)*c.yr+yl)*16+(z&15)]||0;
+}
+var FD=[[0,0,1,0.82,0.70,0.62],[0,0,-1,0.72,0.62,0.55],
+        [1,0,0,0.78,0.68,0.60],[-1,0,0,0.66,0.58,0.52],
+        [0,1,0,1.00,0.94,0.80],[0,-1,0,0.50,0.44,0.40]];
+var C0=[[-0.5,-0.5, 0.5],[ 0.5,-0.5,0.5],[0.5, 0.5,0.5],[-0.5,0.5,0.5],
+        [-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5, 0.5,-0.5],[-0.5,0.5,-0.5]];
+var FC=[[0,1,2,3],[4,5,6,7],[1,5,6,2],[0,4,7,3],[3,2,6,7],[0,1,5,4]];
+var FT=[[0,1,2,0,2,3],[0,3,2,0,2,1],[0,3,2,0,2,1],[0,1,2,0,2,3],[0,3,2,0,2,1],[0,1,2,0,2,3]];
+function buildChunkMesh(c){
+  if(!c||!c.data||!c.yr||c.yr<1)return null;
+  var P=[],Cv=[];
+  var x0=c.cx*16,z0=c.cz*16;
+  var _verts=0,_faces=0;
+  for(var bx=0;bx<16;bx++){
+    var wx=x0+bx;
+    for(var bz=0;bz<16;bz++){
+      var wz=z0+bz;
+      for(var yy=0;yy<c.yr;yy++){
+        var id=c.data[(bx*c.yr+yy)*16+bz];if(!id)continue;
+        var wy=c.yOff+yy;
+        var info=blockInfo(id);
+        var r0=((info.color>>16)&255)/255,g0=((info.color>>8)&255)/255,b0=(info.color&255)/255;
+        var hx=((wx*73856093)^(wy*19349663)^(wz*83492791))>>>0;
+        var vary=0.85+((hx*47)%20)/100;
+        var noiseR=(((hx>>>8)%7)-3)/255;
+        var noiseG=(((hx>>>16)%7)-3)/255;
+        var noiseB=(((hx>>>24)%7)-3)/255;
+        for(var f=0;f<6;f++){
+          var nb=wb(wx+FD[f][0],wy+FD[f][1],wz+FD[f][2]);
+          if(nb!==0)continue;
+          var sh=[FD[f][3]*vary,FD[f][4]*vary,FD[f][5]*vary];
+          var fc=FC[f];
+          for(var t=0;t<6;t++){
+            var ci=FT[f][t];
+            var vi=fc[ci];
+            if(vi==null||vi<0||vi>=C0.length)continue;
+            var cn=C0[vi];
+            if(!cn)continue;
+            P.push(wx+cn[0],wy+cn[1],wz+cn[2]);
+            Cv.push(r0*sh[0]+noiseR,g0*sh[1]+noiseG,b0*sh[2]+noiseB);
+            _verts++;
+          }
+          _faces++;
+        }
+      }
+    }
+  }
+  if(!P.length)return null;
+  if(P.length>0)console.log("[FullPlay] Chunk ("+c.cx+","+c.cz+"): "+_verts+" verts, "+_faces+" faces");
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(P,3));
+  geo.setAttribute("color",new THREE.Float32BufferAttribute(Cv,3));
+  var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.FrontSide}));
+  m.name="chunk";return m;
+}
+function buildWorldAsync(cb){
+  var keys=Object.keys(st.chunkMap),idx=0;
+  var errors=0;
+  var step=function(){
+    try{
+      var t0=performance.now();
+      while(idx<keys.length&&performance.now()-t0<25){
+        try{
+          var m=buildChunkMesh(st.chunkMap[keys[idx]]);
+          if(m)gWorld.add(m);
+        }catch(e){
+          errors++;
+          console.warn("[FullPlay] Chunk build error:",keys[idx],e);
+        }
+        idx++;
+      }
+      boot(8+84*idx/max(keys.length,1),"Terraforming "+idx+"/"+keys.length+(errors?" ("+errors+" errors)":""));
+      if(idx<keys.length){setTimeout(step,1);}
+      else{
+        if(errors)console.warn("[FullPlay] "+errors+" chunks failed to build");
+        boot(94,"Placing players...");
+        try{if(cb)cb();}
+        catch(e){boot(0,"Error placing players: "+e.message);console.error(e);}
+      }
+    }catch(e){
+      boot(0,"World build failed: "+e.message);
+      console.error("[FullPlay] buildWorldAsync fatal:",e);
+      toast("Build error: "+e.message,"err");
+    }
+  };
+  setTimeout(step,1);
+}
+/* ============ PLAYER MODELS ============ */
+function uuidColor(uuid){
+  var h=2166136261;
+  for(var i=0;i<uuid.length;i++)h=(h^uuid.charCodeAt(i))*16777619;
+  h=h>>>0;
+  return {h:(h%360)/360, s:0.55+(h%30)/100};
+}
+function fallbackSkin(uuid){
+  var c=document.createElement("canvas");c.width=64;c.height=64;
+  var x=c.getContext("2d");
+  var col=uuidColor(uuid);
+  var skin=new THREE.Color().setHSL(col.h,0.55,0.72).getStyle();
+  var shirt=new THREE.Color().setHSL((col.h+0.5)%1,0.6,0.5).getStyle();
+  var pants=new THREE.Color().setHSL((col.h+0.25)%1,0.55,0.38).getStyle();
+  x.fillStyle=skin;x.fillRect(8,8,8,8);
+  x.fillStyle="#3b2f23";x.fillRect(8,0,8,3);x.fillRect(10,3,2,2);x.fillRect(14,3,2,2);
+  x.fillStyle="#6b4f3a";x.fillRect(12,9,4,3);
+  x.fillStyle=shirt;x.fillRect(20,20,8,8);x.fillRect(16,20,4,8);x.fillRect(28,20,4,8);
+  x.fillStyle=skin;x.fillRect(40,20,4,8);x.fillRect(44,20,4,8);
+  x.fillStyle=pants;x.fillRect(0,20,4,8);x.fillRect(4,20,4,8);x.fillRect(52,20,4,8);
+  return c;
+}
+function loadSkinTex(uuid,cb){
+  if(skinCache[uuid])return void cb(skinCache[uuid]);
+  var done=function(tex){skinCache[uuid]=tex;cb(tex);};
+  var img=new Image();
+  img.crossOrigin="anonymous";
+  img.onload=function(){
+    var c=document.createElement("canvas");c.width=64;c.height=64;
+    c.getContext("2d").drawImage(img,0,0,64,64);
+    var tex=new THREE.CanvasTexture(c);
+    tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;
+    done(tex);
+  };
+  img.onerror=function(){
+    var tex=new THREE.CanvasTexture(fallbackSkin(uuid));
+    tex.magFilter=THREE.NearestFilter;tex.minFilter=THREE.NearestFilter;
+    done(tex);
+  };
+  img.src="https://sessionserver.mojang.com/session/minecraft/profile/"+String(uuid).replace(/-/g,"")+"?unsigned=false";
+}
+function part(geo,mat,x,y,z){
+  var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);return m;
+}
+function makePlayerMesh(uuid,name,tex){
+  var grp=new THREE.Group();
+  grp.name=name;grp.userData.uuid=uuid;
+  var bodyMat=tex?new THREE.MeshBasicMaterial({map:tex}):null;
+  var col=uuidColor(uuid);
+  var def=new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(col.h,0.55,0.6)});
+  var dark=new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(col.h,0.5,0.42)});
+  var leg=new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(col.h,0.45,0.34)});
+  var mat=function(){return bodyMat||def;};
+  var head=part(new THREE.BoxGeometry(0.5,0.5,0.5),mat(),0,1.55,0);
+  var torso=part(new THREE.BoxGeometry(0.55,0.75,0.28),mat(),0,0.94,0);
+  var armL=part(new THREE.BoxGeometry(0.25,0.75,0.25),dark,0.40,0.94,0);
+  var armR=part(new THREE.BoxGeometry(0.25,0.75,0.25),dark,-0.40,0.94,0);
+  var legL=part(new THREE.BoxGeometry(0.26,0.75,0.26),leg,0.14,0.38,0);
+  var legR=part(new THREE.BoxGeometry(0.26,0.75,0.26),leg,-0.14,0.38,0);
+  var held=part(new THREE.BoxGeometry(0.16,0.16,0.26),new THREE.MeshBasicMaterial({color:0xc8a64a}),0.52,0.62,0.15);
+  var nam=makeNameSprite(name);
+  grp.add(head);grp.add(torso);grp.add(armL);grp.add(armR);grp.add(legL);grp.add(legR);
+  grp.add(held);grp.add(nam);
+  var trailP=new Float32Array(3*400);
+  var tg=new THREE.BufferGeometry();tg.setAttribute("position",new THREE.BufferAttribute(trailP,3));
+  tg.setDrawRange(0,0);
+  var trail=new THREE.Line(tg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,linewidth:1}));
+  grp.add(trail);
+  grp.userData.parts={head:head,torso:torso,armL:armL,armR:armR,legL:legL,legR:legR,held:held,name:nam,trail:trail,trailPos:trailP,trailCount:0,lastTick:-999};
+  grp.userData.color=col;
+  gPlayers.add(grp);
+  playerMeshes[uuid]=grp;
+  trailCfg[uuid]=true;
+  return grp;
+}
+function makeNameSprite(name){
+  var c=document.createElement("canvas");c.width=512;c.height=80;
+  var x=c.getContext("2d");
+  x.font="bold 44px 'Segoe UI',sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.lineWidth=8;x.strokeStyle="rgba(0,0,0,0.85)";x.strokeText(name,256,36);
+  x.fillStyle="#ffffff";x.fillText(name,256,36);
+  var tex=new THREE.CanvasTexture(c);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  sp.scale.set(Math.min(name.length*0.5,18),0.8,1);
+  sp.position.y=2.35;
+  return sp;
+}
+function hexToColor(h){return new THREE.Color().setHex(h);}
+function updateNameSprite(sp,name,hp){
+  var c=document.createElement("canvas");c.width=512;c.height=96;
+  var x=c.getContext("2d");
+  x.font="bold 34px 'Segoe UI',sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.lineWidth=8;x.strokeStyle="rgba(0,0,0,0.85)";
+  var txt=name+"  \u2764 "+Math.max(0,Math.round(hp));
+  x.strokeText(txt,256,34);
+  x.fillStyle="#ffffff";x.fillText(txt,256,34);
+  var oldMap=sp.material.map;
+  sp.material.map=new THREE.CanvasTexture(c);
+  sp.material.needsUpdate=true;
+  sp.scale.set(Math.min(txt.length*0.32,18),0.8,1);
+  if(oldMap)oldMap.dispose();
+}
+
+/* ============ LOAD ============ */
+function loadData(){
+  var hh=(location.hash||"").replace(/^#/,"");
+  var tok=String($("#tokenInput").value||hh||"").trim().toLowerCase();
+  if(!tok)return toast("Enter a replay token","err");
+  $("#loadHint").innerHTML="";
+  startLoad(tok);
+}
+var loadTimeout=null;
+function startLoad(tok){
+  showLoading();
+  boot(2,"Fetching replay "+tok+" ...");
+  if(loadTimeout)clearTimeout(loadTimeout);
+  loadTimeout=setTimeout(function(){
+    if($("#loading").style.display!=="none"){
+      boot(0,"Loading timed out. Check console (F12).");
+      toast("Load timeout - check console","err");
+    }
+  },30000);
+  tryLocal(tok);
+}
+function tryLocal(tok){
+  if(/^git/i.test(location.hostname))return tryFirebase(tok);
+  boot(5,"Trying local API...");
+  fetch("/api/data?token="+encodeURIComponent(tok))
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+    .then(function(text){
+      if(!text||text.trim()==="null"||text.trim()==="")throw new Error("empty response");
+      try{return JSON.parse(text);}catch(e){throw new Error("malformed JSON");}
+    })
+    .then(function(j){onJson(j,tok);})
+    .catch(function(err){
+      console.warn("[FullPlay] Local API failed:",err.message,"-> trying Firebase");
+      tryFirebase(tok);
+    });
+}
+function debugToken(tok){
+  return tok.replace(/[^a-zA-Z0-9_-]/g,"").substring(0,64);
+}
+function tryFirebase(tok){
+  var fb="https://kryonac-fullplay-default-rtdb.europe-west1.firebasedatabase.app";
+  boot(10,"Trying Firebase...");
+  fetch(fb+"/replays/"+encodeURIComponent(tok)+".json")
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text();})
+    .then(function(text){
+      if(!text||text.trim()==="null"||text.trim()===""){
+        throw new Error("empty");
+      }
+      try{return JSON.parse(text);}
+      catch(e){throw new Error("malformed JSON");}
+    })
+    .then(function(j){onJson(j,tok);})
+    .catch(function(err){
+      boot(0,"Replay '"+tok+"' not found. ("+err.message+")");
+      toast("Replay not found: "+err.message,"err");
+      console.error("[FullPlay] Load failed:",err);
+      $("#loadHint").innerHTML="Check console (F12) for details.<br><button class='mcbtn' style='margin-top:8px;padding:4px 12px;font-size:11px' id='btnPasteJson'>Paste JSON manually</button>";
+      setTimeout(function(){
+        var btn=document.getElementById("btnPasteJson");
+        if(btn)btn.onclick=function(){
+          var json=prompt("Paste the replay JSON data:");
+          if(json){
+            try{
+              var j=JSON.parse(json);
+              onJson(j,"manual");
+            }catch(e){
+              toast("Invalid JSON: "+e.message,"err");
+            }
+          }
+        };
+      },100);
+    });
+}
+function disposeCurrentReplay(){
+  for(var u in playerMeshes){
+    var m=playerMeshes[u];
+    m.traverse(function(o){
+      if(o.geometry)o.geometry.dispose();
+      if(o.material){
+        if(o.material.map)o.material.map.dispose();
+        o.material.dispose();
+      }
+    });
+  }
+  while(gWorld.children.length>0){
+    var c=gWorld.children[0];
+    if(c.geometry)c.geometry.dispose();
+    if(c.material)c.material.dispose();
+    gWorld.remove(c);
+  }
+  while(gPlayers.children.length>0)gPlayers.remove(gPlayers.children[0]);
+  while(gProj.children.length>0)gProj.remove(gProj.children[0]);
+  flashMeshes=[];
+  playerMeshes={};
+  poseCache={};
+}
+function onJson(j,tok){
+  disposeCurrentReplay();
+  if(!j||!j.frames||!j.frames.length){boot(0,"Replay empty or corrupt.");return;}
+  st={loaded:true,frames:j.frames,chunkMap:{},allChunks:{},events:(j.blockChanges||[]).slice(),projectiles:(j.projectiles||[]).slice(),chatList:[],
+      tick0:0,tick1:0,wName:j.worldName||"world",playerName:j.playerName||"",playerUuid:j.playerUuid||""||"",
+      trigger:j.triggerCheck||"",t0ts:(j.frames[0]&&j.frames[0].ts)||0,t1ts:(j.frames[j.frames.length-1]&&j.frames[j.frames.length-1].ts)||0,
+      materialNames:j.materialNames||{}};
+  st.frames.sort(function(a,b){return a.tick-b.tick;});
+  st.tick0=st.frames[0].tick;st.tick1=st.frames[st.frames.length-1].tick;
+  st.chatList=[];buildChatList();
+  boot(4,"Decoding chunks...");
+  decodeChunks(j.chunks||[]);
+    boot(6,"Ready to build world.");
+    $("#loadHint").innerHTML="<button class='mcbtn' style='margin-top:8px;padding:4px 12px;font-size:11px' id='btnSkipWorld'>Skip world rendering</button>";
+    setTimeout(function(){
+      var btn=document.getElementById("btnSkipWorld");
+      if(btn)btn.onclick=function(){
+        boot(94,"Placing players...");
+        try{onWorldReady();}catch(e){boot(0,"Error: "+e.message);}
+      };
+    },50);
+    buildWorldAsync(onWorldReady);
+}
+function onWorldReady(){
+  try{
+    boot(96,"Spawning players...");
+    var ids=collectUuids();
+    orderIds=ids.filter(function(u,i){return ids.indexOf(u)===i;});
+    orderIds.forEach(function(u){
+      makePlayerMesh(u,playerNameOf(u),null);
+    });
+    var texCount=0;
+    orderIds.forEach(function(u){
+      loadSkinTex(u,function(){
+        var m=playerMeshes[u];if(!m)return;
+        var tex=skinCache[u];
+        m.userData.parts.head.material=new THREE.MeshBasicMaterial({map:tex});
+        m.userData.parts.torso.material=new THREE.MeshBasicMaterial({map:tex});
+      });
+    });
+    if(orderIds.length)follow=orderIds[0];
+    curTick=st.tick0;
+    lastEvt=0;lastChatN=0;lastProj=0;lastFrame=-1;currentWorldName=st.wName;
+    placeCameraFirst();
+    boot(100,"Ready");
+    if(loadTimeout)clearTimeout(loadTimeout);
+    hideLoading();
+    $("#timeTotal").textContent=fmtT((st.tick1-st.tick0)/FPS);
+    fillPlayerPane();fillInfoPane();
+    toast("Replay loaded ("+orderIds.length+" players, "+st.frames.length+" frames)");
+  }catch(e){
+    boot(0,"Error spawning players: "+e.message);
+    console.error("[FullPlay] onWorldReady error:",e);
+    toast("Spawn error: "+e.message,"err");
+  }
+}
+function placeCameraFirst(){
+  var f=st.frames[0];if(!f)return;
+  var first=null;
+  for(var k in f.players){first=k;break;}
+  if(!first)return;
+  var p=f.players[first];
+  camera.position.set(p.x+6,p.y+8,p.z+6);
+  controls.target.set(p.x,p.y+1,p.z);
+  controls.update();
+}
+function uuidPlayerName(u){
+  for(var i=st.frames.length-1;i>=0;i--){
+    var fp=st.frames[i].players;
+    if(fp&&fp[u]&&fp[u].name)return fp[u].name;
+  }
+  return st.playerName||u;
+}
+function playerNameOf(u){return uuidPlayerName(u);}
+function collectUuids(){
+  var seen={};var out=[];
+  for(var i=0;i<st.frames.length;i++){
+    var fp=st.frames[i].players;if(!fp)continue;
+    for(var u in fp){if(!seen[u]){seen[u]=1;out.push(u);}}
+  }
+  return out;
+}
+/* ============ MAIN LOOP ============ */
+var prevTs=0,fpsCount=0,fpsVal=0;
+
+function loop(now){
+  requestAnimationFrame(loop);
+  var dt=Math.min((now-(prevTs||now))/1000,0.1);prevTs=now;
+  if(dt<=0)return;
+  fpsCount++;fpsAcc+=dt;
+  if(fpsAcc>=1){$("#fpsBox").textContent=fpsCount+" fps";fpsCount=0;fpsAcc=0;}
+  if(!st.loaded)return;
+  if(playing){
+    curTick+=dt*speed*FPS;
+    var span=st.tick1-st.tick0;
+    if(curTick>st.tick1+(span||1))curTick=st.tick0;
+  }
+  stepActors(dt);
+  updatePoses(dt);
+  renderer.render(sceneObj,camera);
+}
+function stepActors(dt){
+  processEvents();
+  processProjectiles(dt);
+  processChat();
+  updateSky();
+}
+function processEvents(){
+  var evs=st.events;
+  while(lastEvt<evs.length&&evs[lastEvt].t<=curTick){
+    addEventRow(evs[lastEvt]);
+    flashBlock(evs[lastEvt]);
+    lastEvt++;
+  }
+}
+var rowCount=0;
+function addEventRow(e){
+  var b=$("#b-events");
+  var d=document.createElement("div");d.className="evRow";
+  d.innerHTML="<span class='t'>"+fmtT(e.t/20)+"</span> &nbsp;"+blockInfo(e.m).name+" @ "+e.x+","+e.y+","+e.z;
+  d.onclick=function(){
+    seekTo(e.t);
+  };
+  b.insertBefore(d,b.firstChild);
+  rowCount++;
+  while(b.children.length>120)b.lastChild&&b.removeChild(b.lastChild);
+}
+var flashMeshes=[];
+function flashBlock(e){
+  var mesh=new THREE.Mesh(
+    new THREE.BoxGeometry(1.02,1.02,1.02),
+    new THREE.MeshBasicMaterial({color:0xffdd55,transparent:true,opacity:0.8,wireframe:true})
+  );
+  mesh.position.set(e.x+0.5,e.y+0.5,e.z+0.5);
+  gWorld.add(mesh);
+  flashMeshes.push(mesh);
+  setTimeout(function(){
+    var idx=flashMeshes.indexOf(mesh);
+    if(idx>=0)flashMeshes.splice(idx,1);
+    gWorld.remove(mesh);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  },900);
+}
+function processProjectiles(dt){
+  while(lastProj<st.projectiles.length&&st.projectiles[lastProj].t<=curTick){
+    spawnProj(st.projectiles[lastProj]);lastProj++;
+  }
+  var remove=[];
+  for(var k in actProj){
+    var p3=actProj[k];
+    p3.age+=dt;
+    p3.vy-=0.05*FPS*FPS*dt;
+    p3.x+=p3.vx*dt;p3.y+=p3.vy*dt;p3.z+=p3.vz*dt;
+    p3.mesh.position.set(p3.x,p3.y,p3.z);
+    if(p3.age>2.2||p3.y<-4)remove.push(k);
+  }
+  remove.forEach(function(k){
+    var p3=actProj[k];
+    gProj.remove(p3.mesh);
+    p3.mesh.geometry.dispose();
+    p3.mesh.material.dispose();
+    delete actProj[k];
+  });
+}
+function spawnProj(p){
+  var col=p.type==="ARROW"||p.type==="SPECTRAL_ARROW"?0xdddddd:
+        p.type.indexOf("BALL")>=0?0xffe1a8:0x9b6bd4;
+  var g=new THREE.SphereGeometry(0.12,6,6);
+  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col}));
+  m.position.set(num(p.x),num(p.y),num(p.z));
+  gProj.add(m);
+  actProj["p"+p.t]={
+    x:num(p.x),y:num(p.y),z:num(p.z),
+    vx:num(p.vx),vy:num(p.vy),vz:num(p.vz),age:0,mesh:m,spawned:curTick
+  };
+}
+function processChat(){
+  for(var i=lastChatN;i<st.chatList.length;i++){
+    var c=st.chatList[i];
+    if(c.t<=curTick)showChatToast(c);
+    else break;
+  }
+  lastChatN=Math.min(i,st.chatList.length);
+}
+function showChatToast(c){
+  var ov=$("#chatOverlay");
+  var d=document.createElement("div");d.className="chatToast";
+  d.innerHTML="<span class='p'>"+esc(c.p)+"</span>: "+esc(c.m);
+  ov.appendChild(d);
+  while(ov.children.length>5)ov.firstChild.remove();
+  var b=$("#b-chat");
+  var r=document.createElement("div");r.className="chatRow";
+  r.innerHTML="<span class='tm'>"+fmtT(c.t/20)+"</span><span class='p'>"+esc(c.p)+"</span>: "+esc(c.m);
+  b.insertBefore(r,b.firstChild);
+  while(b.children.length>160)b.lastChild.remove();
+}
+
+/* ============ POSE UPDATE ============ */
+var poseCache={};
+var currentWorldName="";
+function frameAt(t){
+  if(st.tick0>=st.tick1)return{idx:0,frac:0};
+  var span=st.tick1-st.tick0;
+  var f=(t-st.tick0)/span;
+  var idx=Math.min(st.frames.length-1,Math.max(0,Math.floor(f*st.frames.length)));
+  return{idx:idx,frac:(t-st.frames[idx].tick)/(st.frames[Math.min(idx+1,st.frames.length-1)].tick-st.frames[idx].tick||1)};
+}
+function switchWorld(newWorld){
+  if(!st.allChunks||!st.allChunks[newWorld])return;
+  st.chunkMap={};
+  var src=st.allChunks[newWorld];
+  var keys=Object.keys(src);
+  for(var i=0;i<keys.length&&i<1500;i++)st.chunkMap[keys[i]]=src[keys[i]];
+  currentWorldName=newWorld;
+  console.log("[FullPlay] Switched to world '"+newWorld+"' ("+Object.keys(st.chunkMap).length+" chunks)");
+  while(gWorld.children.length>0){
+    var c=gWorld.children[0];
+    if(c.geometry)c.geometry.dispose();
+    if(c.material)c.material.dispose();
+    gWorld.remove(c);
+  }
+  buildWorldAsync(null);
+}
+function updatePoses(dt){
+  if(!st.frames.length)return;
+  var pos=frameAt(curTick);
+  var A=st.frames[pos.idx],B=st.frames[Math.min(pos.idx+1,st.frames.length-1)];
+  if(A&&A.wn&&A.wn!==currentWorldName&&st.allChunks&&st.allChunks[A.wn]){
+    switchWorld(A.wn);
+  }
+  var al=clamp(pos.frac,0,1);
+  var inA=A&&A.players?A.players:{};
+  var inB=B&&B.players?B.players:inA;
+  for(var u in inA){
+    var a=inA[u],b=inB[u]||a;
+    var m=playerMeshes[u];
+    if(!m)continue;
+    var x=lerp(num(a.x),num(b.x),al),y=lerp(num(a.y),num(b.y),al),z=lerp(num(a.z),num(b.z),al);
+    var hid=hideMap[u]===true;
+    m.visible=!hid;
+    if(hid)continue;
+    m.position.set(x,y,z);
+    m.rotation.order="YZX";
+    m.rotation.y=lerpAngle(num(a.yaw),num(b.yaw),al)*Math.PI/180;
+    m.rotation.x=0;m.rotation.z=0;
+    var sp=Math.sqrt(num(b.vx)*num(b.vx)+num(b.vz)*num(b.vz));
+    var swing=clamp(sp*0.045,0,1)*Math.sin(curTick*0.5);
+    var p=m.userData.parts;
+    p.armL.rotation.x=swing;p.armR.rotation.x=-swing;
+    p.legL.rotation.x=-swing;p.legR.rotation.x=swing;
+    var held=itemFor(b.held);
+    p.held.visible=!!b.held&&b.held!=="AIR";
+    p.held.material.color.set(held.f);
+    poseCache[u]={x:x,y:y,z:z,a:a,b:b,hp:num(b.hp),food:num(b.food),sat:num(b.sat),gm:num(b.gm),held:b.held,armor:b.armor||[],effects:b.effects||[]};
+    if(showTrail)pushTrail(u,m,p,x,y,z);
+  }
+  for(var u2 in playerMeshes){
+    if(!inA[u2]){playerMeshes[u2].visible=!hideMap[u2]===true;playerMeshes[u2].visible=hideMap[u2]!==true;}
+  }
+  if(Math.floor(curTick)%5===0)updateNameSprites();
+  if(Math.floor(curTick)%10===0)refreshPlayerHP();
+  updateHud();
+  updateTimeline();
+  updateClock();
+  updateF3();
+}
+function pushTrail(u,m,p,x,y,z){
+  var last=p.lastTick;
+  if(Math.abs(curTick-last)<3)return;
+  p.lastTick=curTick;
+  var tp=p.trailPos,count=p.trailCount;
+  if(count*3+2>=tp.length){tp.copyWithin(0,3);count--;}
+  tp[count*3]=x;tp[count*3+1]=y+1.6;tp[count*3+2]=z;
+  p.trailCount=count+1;
+  p.trail.geometry.attributes.position.needsUpdate=true;
+  p.trail.geometry.setDrawRange(0,p.trailCount);
+  var col=uuidColor(u);p.trail.material.color.setHSL(col.h,0.8,0.75);
+}
+function updateNameSprites(){
+  for(var u in playerMeshes){
+    var pc=poseCache[u];
+    if(!pc)continue;
+    var m=playerMeshes[u];
+    var sp=m.userData.parts.name;
+    if(sp.userData.lastHp===pc.hp)continue;
+    sp.userData.lastHp=pc.hp;
+    updateNameSprite(sp,uuidPlayerName(u),pc.hp);
+  }
+}
+function updateHud(){
+  var u=follow||orderIds[0];
+  var pc=poseCache[u];
+  if(!pc){$("#hud").style.display="none";return;}
+  $("#hud").style.display="block";
+  var hp=clamp(pc.hp,0,20),food=clamp(pc.food,0,20);
+  var hStr="",i;
+  for(i=0;i<20;i+=2)hStr+=(hp>i? (hp>=i+2?"\u2764":"\u2764").replace(/\u2764/g,hp>=i+2?"\u2764":"\u2764") :"\u2759");
+  var heartStr="";
+  for(i=0;i<10;i++)heartStr+=(hp>=i*2+2?"\u2764":(hp>=i*2+1?"\u2765":"\u2759"));
+  $("#hpBar").innerHTML=heartStr;
+  var foodStr="";
+  for(i=0;i<10;i++)foodStr+=(food>=i*2+2?"\u2c5a":(food>=i*2+1?"\u25d8":"\u2c5b"));
+  $("#foodBar").innerHTML=foodStr;
+  var grid=$("#grid");grid.innerHTML="";
+  var held=itemFor(pc.held);
+  var hs=document.createElement("div");hs.className="slot";
+  hs.innerHTML="<span class='ico' style='color:"+held.f+"'>"+esc(held.g)+"</span><span class='l'>held</span>";
+  hs.title=held.l;grid.appendChild(hs);
+  for(i=0;i<4;i++){
+    var ar=itemFor(pc.armor&&pc.armor[i]);
+    var s=document.createElement("div");s.className="slot";
+    s.innerHTML=pc.armor&&pc.armor[i]?"<span class='ico' style='color:"+ar.f+"'>"+esc(ar.g)+"</span><span class='l'>"+ARMOR_SLOTS[i]+"</span>":"";
+    if(!pc.armor||!pc.armor[i])s.style.opacity="0.25";
+    grid.appendChild(s);
+  }
+  var vx=num(pc.b.vx),vy=num(pc.b.vy),vz=num(pc.b.vz);
+  var spd=Math.sqrt(vx*vx+vy*vy+vz*vz);
+  $("#hudStats").innerHTML=
+    "<b>"+esc(uuidPlayerName(u))+"</b><br>"+
+    "Pos "+pc.x.toFixed(2)+" "+pc.y.toFixed(2)+" "+pc.z.toFixed(2)+"<br>"+
+    "Vel "+vx.toFixed(1)+" "+vy.toFixed(1)+" "+vz.toFixed(1)+" &nbsp; <b>"+spd.toFixed(1)+" m/s</b><br>"+
+    "HP <span class='g'>"+hp.toFixed(1)+"</span>/20 &nbsp; Food <span class='g'>"+food.toFixed(1)+"</span>/20 &nbsp; Sat "+pc.sat.toFixed(1)+"<br>"+
+    "GM "+GMNAMES[pc.gm]||"?"+" &nbsp; Yaw "+num(pc.a.yaw).toFixed(0)+"&deg; &nbsp; Pitch "+num(pc.a.pitch).toFixed(0)+"&deg;<br>"+
+    "Effects "+(pc.effects&&pc.effects.length?pc.effects.join(", "):"none");
+  var m=playerMeshes[u];
+  if(m)m.userData.parts.name.material.color?null:null;
+}
+function updateTimeline(){
+  var total=st.tick1-st.tick0;
+  if(!total)return;
+  var frac=clamp((curTick-st.tick0)/total,0,1);
+  $("#scrubFill").style.width=(frac*100)+"%";
+  $("#scrubDot").style.left=(frac*100)+"%";
+  $("#tlNow").textContent=fmtT((curTick-st.tick0)/FPS);
+}
+function updateClock(){
+  var A=st.frames[frameAt(curTick).idx];
+  var wt=A&&A.wt!=null?A.wt:6000;
+  var f=(wt%24000)/24000;
+  var hours=Math.floor(f*24),mins=Math.floor((f*24-hours)*60);
+  var icon=wt>=6000&&wt<18000?"\u2600":"\u263d";
+  $("#clockBox").innerHTML=icon+" "+hours+":"+(mins<10?"0"+mins:mins);
+  updateSky(wt);
+}
+function updateSky(wt){
+  var ang=((wt-6000)/24000)*Math.PI*2;
+  var day=clamp(Math.sin(ang),0,1);
+  sunObj.position.set(Math.cos(ang)*380,Math.sin(ang)*380,120);
+  moonObj.position.set(-Math.cos(ang)*380,-Math.sin(ang)*380,-120);
+  sunObj.material.opacity=0.25+day*0.75;
+  moonObj.material.opacity=0.2+(1-day)*0.7;
+  skyT=1-day;
+  skyMatY.uniforms.t.value=skyT;
+  starsMat.opacity=Math.max(0,1-day*1.2);
+  sunL.intensity=0.25+day*0.95;
+  sceneObj.fog.color.setHex(day>0.5?0x9fd0f5:0x22314a);
+}
+function updateF3(){
+  if($("#f3").style.display==="none")return;
+  var u=follow||orderIds[0];
+  var pc=poseCache[u];
+  var mem=performance.memory? (performance.memory.usedJSHeapSize/1048576).toFixed(0)+" MB":"n/a";
+  $("#f3").textContent=
+    "KryonAC FullPlay [1.0]\n"+
+    "fps: "+$("#fpsBox").textContent+"\n"+
+    "tick: "+Math.floor(curTick)+" / "+st.tick1+"\n"+
+    "time: "+$("#clockBox").textContent+"\n"+
+    "world: "+st.wName+"\n"+
+    "chunks: "+Object.keys(st.chunkMap).length+"   frames: "+st.frames.length+"\n"+
+    "follow: "+(u?uuidPlayerName(u):"-")+"\n"+
+    "pos: "+(pc?pc.x.toFixed(1)+" "+pc.y.toFixed(1)+" "+pc.z.toFixed(1):"-")+"\n"+
+    "jsHeap: "+mem+"\n"+
+    "playback: "+(playing?"playing":"paused")+" x"+speed;
+}
+
+/* ============ SEEK ============ */
+function seekTo(t){
+  var wasBackwards=t<curTick;
+  curTick=clamp(t,st.tick0,st.tick1);
+  lastEvt=0;
+  while(lastEvt<st.events.length&&st.events[lastEvt].t<=curTick)lastEvt++;
+  lastChatN=0;
+  while(lastChatN<st.chatList.length&&st.chatList[lastChatN].t<=curTick)lastChatN++;
+  lastProj=0;
+  while(lastProj<st.projectiles.length&&st.projectiles[lastProj].t<=curTick)lastProj++;
+  for(var k in actProj){gProj.remove(actProj[k].mesh);delete actProj[k];}
+  if(wasBackwards){
+    $("#b-events").innerHTML="";
+    $("#b-chat").innerHTML="";
+    $("#chatOverlay").innerHTML="";
+    flashMeshes.forEach(function(m){gWorld.remove(m);m.geometry.dispose();m.material.dispose();});
+    flashMeshes=[];
+  }
+}
+
+/* ============ UI ============ */
+function initUI(){
+  var scrubbing=false;
+  $("#btnLoad").onclick=loadData;
+  $("#btnPlay").onclick=function(){playing=!playing;refreshPlayBtn();};
+  $("#btnTok").onclick=openTokens;
+  $("#btnHelp").onclick=function(){$("#modHelp").classList.add("open");};
+  $("#tokenInput").addEventListener("keydown",function(e){if(e.key==="Enter")loadData();});
+  var closeBtns=document.querySelectorAll("[data-close]");
+  for(var i=0;i<closeBtns.length;i++)closeBtns[i].onclick=function(){
+    var m=this.closest(".modalBg");if(m)m.classList.remove("open");
+  };
+  var tabs=document.querySelectorAll(".tab");
+  for(i=0;i<tabs.length;i++)tabs[i].onclick=function(){
+    var t=this.getAttribute("data-tab");
+    for(var j=0;j<tabs.length;j++)tabs[j].classList.toggle("on",tabs[j]===this);
+    ["players","events","chat","info"].forEach(function(nm){
+      var el=$("#b-"+nm);
+      if(el)el.classList.toggle("on",nm===t);
+    });
+  };
+  var scrub=$("#scrub");
+  function scrubXY(cx){
+    var r=scrub.getBoundingClientRect();
+    var frac=clamp((cx-r.left)/r.width,0,1);
+    var tick=st.tick0+frac*(st.tick1-st.tick0);
+    seekTo(tick);
+    playing=false;refreshPlayBtn();
+  }
+  scrub.addEventListener("mousedown",function(e){scrubbing=true;scrubXY(e.clientX);});
+  window.addEventListener("mousemove",function(e){
+    if(scrubbing)scrubXY(e.clientX);
+    var tip=$("#tlTip"),r=scrub.getBoundingClientRect();
+    if(e.clientY>r.top-40&&e.clientY<r.bottom+20&&e.clientX>r.left&&e.clientX<r.right){
+      var frac=clamp((e.clientX-r.left)/r.width,0,1);
+      tip.style.display="block";
+      tip.style.left=(frac*100)+"%";
+      tip.textContent=fmtT(frac*(st.tick1-st.tick0)/FPS);
+    }else tip.style.display="none";
+  });
+  window.addEventListener("mouseup",function(){scrubbing=false;});
+  $("#speedVal").addEventListener("change",function(){
+    speed=clamp(parseFloat(this.value)||1,0.1,8);this.value=speed;
+  });
+  var hash=(location.hash||"").replace(/^#/,"");
+  if(hash){$("#tokenInput").value=hash;loadData();}
+  refreshPlayBtn();
+}
+function refreshPlayBtn(){
+  $("#btnPlay").textContent=playing?"\u23f8":"\u25b6";
+}
+function onKey(e){
+  if(e.key===" "){e.preventDefault();playing=!playing;refreshPlayBtn();return;}
+  var step=0;
+  if(e.key==="ArrowLeft")step=-(e.shiftKey?30:5);
+  if(e.key==="ArrowRight")step=(e.shiftKey?30:5);
+  if(step)seekTo(curTick+step*FPS);
+  if(e.key==="t"||e.key==="T")showTrail=!showTrail;
+  if(e.key==="h"||e.key==="H")$("#hud").style.display=$("#hud").style.display==="none"?"block":"none";
+  if(e.key==="F9"){e.preventDefault();var f3=$("#f3");f3.style.display=f3.style.display==="none"?"block":"none";}
+  if(e.key==="Escape"&&follow){follow=null;toast("Camera unlocked");}
+  if(e.key==="Escape"){var om=document.querySelector(".modalBg.open");if(om)om.classList.remove("open");}
+  if(e.key==="n"||e.key==="N"){$("#side").style.display=$("#side").style.display==="none"?"flex":"none";}
+}
+function lerpAngle(a,b,t){var d=b-a;if(d>180)d-=360;if(d<-180)d+=360;return a+d*t;}
+var ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick3DPlayer(ev){
+  var r=renderer.domElement.getBoundingClientRect();
+  ndc.x=((ev.clientX-r.left)/r.width)*2-1;
+  ndc.y=-(((ev.clientY-r.top)/r.height)*2-1);
+  ray.setFromCamera(ndc,camera);
+  var hits=ray.intersectObjects(gPlayers.children,true);
+  for(var i=0;i<hits.length;i++){
+    var o=hits[i].object;
+    while(o&&o!==gPlayers){
+      if(o.userData&&o.userData.uuid){follow=o.userData.uuid;toast("Following "+uuidPlayerName(o.userData.uuid));return;}
+      o=o.parent;
+    }
+  }
+  follow=null;toast("Camera unlocked");
+}
+function fillPlayerPane(){
+  var b=$("#b-players");b.innerHTML="";
+  orderIds.forEach(function(u){
+    var pc=poseCache[u];
+    var d=document.createElement("div");d.className="plItem";
+    var col=uuidColor(u);
+    var hpStr=pc?Math.round(pc.hp)+" \u2764":"-";
+    d.innerHTML="<div class='fc' style='background:hsl("+(col.h*360)+","+(col.s*100)+"%,65%)'></div>"+
+      "<span class='nm'>"+esc(uuidPlayerName(u))+"</span>"+
+      "<span class='hp' data-uuid='"+u+"'>"+hpStr+"</span>"+
+      "<span class='eye'>\u25c9</span>";
+    d.onclick=function(){follow=u;toast("Following "+uuidPlayerName(u));};
+    d.querySelector(".eye").onclick=function(e){
+      e.stopPropagation();
+      hideMap[u]=!hideMap[u];
+      d.querySelector(".eye").classList.toggle("on",!hideMap[u]);
+    };
+    b.appendChild(d);
+  });
+}
+function refreshPlayerHP(){
+  for(var u in poseCache){
+    var el=$("#b-players .hp[data-uuid='"+u+"']");
+    if(el)el.textContent=Math.round(poseCache[u].hp)+" \u2764";
+  }
+}
+function fillInfoPane(){
+  var b=$("#b-info");b.innerHTML="";
+  b.innerHTML="<div class='infoKv'>"+
+    "<span class='k'>Player</span><span class='v gold'>"+esc(st.playerName)+"</span>"+
+    "<span class='k'>UUID</span><span class='v'>"+esc(st.playerUuid)+"</span>"+
+    "<span class='k'>World</span><span class='v'>"+esc(st.wName)+"</span>"+
+    "<span class='k'>Trigger</span><span class='v'>"+(st.trigger?esc(st.trigger):"manual")+"</span>"+
+    "<span class='k'>Duration</span><span class='v'>"+fmtT((st.tick1-st.tick0)/FPS)+"</span>"+
+    "<span class='k'>Frames</span><span class='v'>"+st.frames.length+"</span>"+
+    "<span class='k'>Chunks</span><span class='v'>"+Object.keys(st.chunkMap).length+"</span>"+
+    "<span class='k'>Events</span><span class='v'>"+st.events.length+"</span>"+
+    "<span class='k'>Projectiles</span><span class='v'>"+st.projectiles.length+"</span>"+
+    "<span class='k'>Recorded</span><span class='v'>"+(st.t0ts?new Date(st.t0ts).toLocaleString():"-")+"</span>"+
+    "</div>";
+}
+function openTokens(){
+  $("#modTok").classList.add("open");
+  var b=$("#tokList");
+  if(/^git/i.test(location.hostname)){b.innerHTML="<div class='lbl'>Tokens list is only available when the viewer is served by the KryonAC plugin.</div>";return;}
+  b.innerHTML="Loading...";
+  fetch("/api/tokens")
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(list){
+      if(!list||!list.length){b.innerHTML="<div class='lbl'>No replays recorded yet.</div>";return;}
+      b.innerHTML="";
+      list.forEach(function(t){
+        var d=document.createElement("div");d.className="evRow";
+        d.innerHTML="<b>"+esc(t.player)+"</b> &nbsp; <span class='t'>"+esc(t.check||"-")+"</span><br>"+
+          "<span class='x'>"+fmtT((t.frames||0)/FPS)+" &middot; "+new Date(t.created).toLocaleString()+"</span>";
+        d.onclick=function(){$("#modTok").classList.remove("open");$("#tokenInput").value=t.token;loadData();};
+        b.appendChild(d);
+      });
+    })
+    .catch(function(){b.innerHTML="<div class='lbl'>Could not reach the plugin API (CORS or not served by KryonAC).</div>";});
+}
+function buildChatList(){
+  st.chatList=[];
+  st.frames.forEach(function(f){
+    if(Array.isArray(f.chat)&&f.chat.length){
+      f.chat.forEach(function(c){
+        if(c&&c.p!=null&&c.m!=null)st.chatList.push({t:f.tick,p:c.p,m:c.m});
+      });
+    }
+  });
+}
+var fpsAcc=0;
+initThree();
+initUI();
+var hh=(location.hash||"").replace(/^#/,"");
+if(!hh){
+  $("#loading").style.display="none";
+}
+})();
+</script>
+</body>
+</html>

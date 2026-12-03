@@ -1,0 +1,12 @@
+# KryonAC — Terms of Service Acceptance
+# By accepting, you agree to:
+#  - You may use KryonAC on servers you own/administer.
+#  - You may NOT redistribute, resell, modify, decompile, or pirate the Plugin.
+#  - If you modify/pirate it, your copy will brick and you forfeit all support and warranties — no refunds.
+#  - The Plugin is provided "as is" with a replacement warranty only if non-functional.
+#  - The server owner is responsible for staff actions and configuration.
+# Full ToS: https://sites.google.com/view/kryonac-anticheat/tos
+#
+# Set to 'true' to accept and enable the Plugin.
+# Any other value (or unset) will block the Plugin from running.
+terms-of-service-accepted?:
